@@ -144,12 +144,12 @@ const DEF=[
 {id:"perm",on:1,garde:1},{id:"eff",on:1},{id:"ponct",on:1},{id:"supp",on:1},{id:"motiv",on:1},
 {id:"assid"},{id:"qual"},{id:"hyg"},{id:"equipe"},{id:"patients"},{id:"tenue"}];
 const CL={
-fr:{perm:"Permanence (garde)",eff:"Efficacité",ponct:"Ponctualité (présence à l'heure)",supp:"Travaux supplémentaires",motiv:"Motivation / Enthousiasme",assid:"Assiduité",qual:"Qualité et fiabilité des résultats",hyg:"Hygiène et sécurité",equipe:"Esprit d'équipe",patients:"Relation avec les patients",tenue:"Tenue et discipline"},
-ar:{perm:"المداومة (الحراسة)",eff:"الفعالية",ponct:"الالتزام بالوقت",supp:"الأعمال الإضافية",motiv:"الحماس والدافعية",assid:"المواظبة",qual:"جودة النتائج ودقتها",hyg:"النظافة والسلامة",equipe:"روح الفريق",patients:"التعامل مع المرضى",tenue:"الهندام والانضباط"}};
+fr:{perm:"Permanence",eff:"Efficacité",ponct:"Ponctualité (présence à l'heure)",supp:"Travaux supplémentaires",motiv:"Motivation / Enthousiasme",assid:"Assiduité",qual:"Qualité et fiabilité des résultats",hyg:"Hygiène et sécurité",equipe:"Esprit d'équipe",patients:"Relation avec les patients",tenue:"Tenue et discipline"},
+ar:{perm:"المداومة",eff:"الفعالية",ponct:"الالتزام بالوقت",supp:"الأعمال الإضافية",motiv:"الحماس والدافعية",assid:"المواظبة",qual:"جودة النتائج ودقتها",hyg:"النظافة والسلامة",equipe:"روح الفريق",patients:"التعامل مع المرضى",tenue:"اللباس والانضباط"}};
 const TX={
 fr:{
 center:"Centre Hospitalier de Kiffa",svc:"Service",title:"Évaluation du personnel",sub:"notes de 0 à 5",setupSub:"Configuration initiale",
-yourSvc:"Votre service",svcPh:"Nom du service (ex : Pédiatrie)",mgrPh:"Nom du responsable",start:"Commencer",
+yourSvc:"Votre service",svcPh:"Nom du service (ex : Pédiatrie)",mgrPh:"Nom du surveillant de service",start:"Commencer",
 setupHint:"Les données restent uniquement sur ce téléphone. Faites une sauvegarde chaque mois (onglet Réglages).",
 needSvc:"Indiquez le nom du service.",tabs:["Saisie","Tableau","Classement","Rapport","Réglages"],
 addFirst:"Ajoutez d'abord vos agents dans l'onglet « Réglages ».",onDuty:"De garde :",nobody:"— personne —",badge:"De garde",
@@ -169,13 +169,13 @@ rzT:"Réinitialiser",rzH:"Efface tous les agents, notes et réglages de ce tél�
 bkRem:"Aucune sauvegarde depuis plus d'un mois. Téléchargez-la et envoyez-la-vous sur WhatsApp.",bkNow:"Sauvegarder maintenant",
 gT:"Garde automatique",gH:"Les agents cochés « Fait la garde » sont mis de garde à tour de rôle, un par jour, dans l'ordre de la liste (flèches ↑↓).",gStart:"De garde le 1er :",gGo:"Générer la garde de ce mois",gConf:"Remplacer la garde déjà saisie pour ce mois ?",gNone:"Aucun agent ne fait la garde.",gDone:"Garde du mois générée.",
 pinT:"Code de verrouillage",pinH:"Protège l'application par un code à 4 chiffres. En cas d'oubli, il faut effacer les données : gardez toujours une sauvegarde.",pinPh:"Nouveau code (4 chiffres)",pinPh2:"Confirmer le code",pinSet:"Enregistrer le code",pinDel:"Supprimer le code",pinBad:"Le code doit contenir 4 chiffres, identiques dans les deux champs.",pinOk:"Code enregistré.",pinOn:"Code activé ✓",pinOff:"Aucun code",lockT:"Entrez votre code",lockBad:"Code incorrect",
-mon:"Mensuel",ann:"Annuel",repTitle:"Rapport mensuel d'évaluation du personnel",annTitle:"Bilan annuel d'évaluation du personnel",year:"Année",rk:"Rang",jn:"Jours notés",ab:"Abs.",cg:"Congé",ml:"Malade",mt:"Mention",obsT:"Observations",noObs:"Aucune observation.",sigC:"Le Chef de service",sigD:"Le Directeur",doneAt:"Kiffa, le",yr:"Moy. annuelle",respo:"Responsable",printRep:"Imprimer / Enregistrer en PDF",
+mon:"Mensuel",ann:"Annuel",repTitle:"Rapport mensuel d'évaluation du personnel",annTitle:"Bilan annuel d'évaluation du personnel",year:"Année",rk:"Rang",jn:"Jours notés",ab:"Abs.",cg:"Congé",ml:"Malade",mt:"Mention",obsT:"Observations",noObs:"Aucune observation.",sigS:"Le Surveillant de service",sigC:"Le Chef de service",sigD:"Le Directeur",doneAt:"Kiffa, le",yr:"Moy. annuelle",respo:"Surveillant de service",printRep:"Imprimer / Enregistrer en PDF",
 dirT:"Espace Direction",dirOpen:"Espace Direction (administration)",dirH:"Importez les fichiers de sauvegarde envoyés par les chefs de service pour comparer les services. Les fichiers restent sur ce téléphone ; réimporter le fichier d'un service remplace l'ancien.",imp:"Importer des fichiers",back:"← Retour",bySvc:"Par service",allRank:"Classement général",nbAg:"agent(s) évalué(s)",best:"Meilleur :",noFiles:"Aucun fichier importé.",rmSvc:"Retirer ce service ?",impOk:"fichier(s) importé(s).",dirRep:"Synthèse des services",
 months:["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"],
 wd:["Dim","Lun","Mar","Mer","Jeu","Ven","Sam"],wd1:["D","L","M","M","J","V","S"]},
 ar:{
 center:"مركز استطباب كيفه",svc:"مصلحة",title:"تقييم الموظفين",sub:"التنقيط من 0 إلى 5",setupSub:"الإعداد الأولي",
-yourSvc:"مصلحتك",svcPh:"اسم المصلحة (مثال: طب الأطفال)",mgrPh:"اسم المسير",start:"ابدأ",
+yourSvc:"مصلحتك",svcPh:"اسم المصلحة (مثال: طب الأطفال)",mgrPh:"اسم مراقب القسم",start:"ابدأ",
 setupHint:"البيانات تبقى في هذا الهاتف فقط. احفظ نسخة احتياطية كل شهر (تبويب الإعدادات).",
 needSvc:"اكتب اسم المصلحة.",tabs:["التنقيط","الجدول","الترتيب","التقرير","الإعدادات"],
 addFirst:"أضف موظفيك أولاً من تبويب «الإعدادات».",onDuty:"المداوم :",nobody:"— لا أحد —",badge:"مداوم",
@@ -195,7 +195,7 @@ rzT:"إعادة الضبط",rzH:"يمسح كل الموظفين والنقاط �
 bkRem:"مرّ أكثر من شهر دون نسخة احتياطية. نزّلها وأرسلها لنفسك على واتساب.",bkNow:"نسخ احتياطي الآن",
 gT:"المداومة التلقائية",gH:"الموظفون المؤشَّر عليهم «يشارك في المداومة» يداومون بالتناوب، واحد كل يوم، حسب ترتيب القائمة (الأسهم ↑↓).",gStart:"المداوم يوم 1 :",gGo:"توزيع مداومة هذا الشهر",gConf:"استبدال المداومة المسجلة لهذا الشهر؟",gNone:"لا يوجد موظف يشارك في المداومة.",gDone:"تم توزيع مداومة الشهر.",
 pinT:"الرمز السري",pinH:"يحمي التطبيق برمز من 4 أرقام. إذا نسيته يجب مسح البيانات، فاحتفظ دائماً بنسخة احتياطية.",pinPh:"رمز جديد (4 أرقام)",pinPh2:"تأكيد الرمز",pinSet:"حفظ الرمز",pinDel:"حذف الرمز",pinBad:"يجب أن يتكون الرمز من 4 أرقام، متطابقة في الخانتين.",pinOk:"تم حفظ الرمز.",pinOn:"الرمز مفعَّل ✓",pinOff:"لا يوجد رمز",lockT:"أدخل رمزك السري",lockBad:"رمز خاطئ",
-mon:"شهري",ann:"سنوي",repTitle:"التقرير الشهري لتقييم الموظفين",annTitle:"الحصيلة السنوية لتقييم الموظفين",year:"سنة",rk:"الرتبة",jn:"أيام منقَّطة",ab:"غياب",cg:"عطلة",ml:"مرض",mt:"التقدير",obsT:"الملاحظات",noObs:"لا توجد ملاحظات.",sigC:"رئيس المصلحة",sigD:"المدير",doneAt:"كيفه، بتاريخ",yr:"المعدل السنوي",respo:"المسير",printRep:"طباعة / حفظ PDF",
+mon:"شهري",ann:"سنوي",repTitle:"التقرير الشهري لتقييم الموظفين",annTitle:"الحصيلة السنوية لتقييم الموظفين",year:"سنة",rk:"الرتبة",jn:"أيام منقَّطة",ab:"غياب",cg:"عطلة",ml:"مرض",mt:"التقدير",obsT:"الملاحظات",noObs:"لا توجد ملاحظات.",sigS:"مراقب القسم",sigC:"رئيس المصلحة",sigD:"المدير",doneAt:"كيفه، بتاريخ",yr:"المعدل السنوي",respo:"مراقب القسم",printRep:"طباعة / حفظ PDF",
 dirT:"فضاء الإدارة",dirOpen:"فضاء الإدارة (المدير)",dirH:"استورد ملفات النسخ الاحتياطية التي يرسلها رؤساء المصالح لمقارنة المصالح. الملفات تبقى في هذا الهاتف، وإعادة استيراد ملف مصلحة يستبدل القديم.",imp:"استيراد ملفات",back:"→ رجوع",bySvc:"حسب المصلحة",allRank:"الترتيب العام",nbAg:"موظف مقيَّم",best:"الأفضل :",noFiles:"لم يتم استيراد أي ملف.",rmSvc:"حذف هذه المصلحة؟",impOk:"ملف/ملفات تم استيرادها.",dirRep:"حصيلة المصالح",
 months:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],
 wd:["أحد","إثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"],wd1:["ح","ن","ث","ر","خ","ج","س"]}};
@@ -325,7 +325,7 @@ return h+`<div class="legend">${esc(T.legR)}</div>`}
 
 function repHead(title,line){const T=t();return`<div class="rhead"><b>${T.center}</b><br>${T.svc} : ${esc(S.service)}<h2>${title}</h2>${line}${S.manager?`<br>${T.respo} : ${esc(S.manager)}`:""}</div>`}
 function sigs(){const T=t();return`<div style="margin-top:18px;font-size:13px">${T.doneAt} ${new Date().toLocaleDateString("fr-FR")}</div>
-<div class="sig"><div>${T.sigC}${S.manager?`<small>${esc(S.manager)}</small>`:""}</div><div>${T.sigD}</div></div>`}
+<div class="sig"><div>${T.sigS}${S.manager?`<small>${esc(S.manager)}</small>`:""}</div><div>${T.sigC}</div></div>`}
 function vRapport(){const T=t();
 let h=`<div class="toggle"><button class="${ui.rep=="m"?"on":""}" data-act="rm">${T.mon}</button><button class="${ui.rep=="a"?"on":""}" data-act="ra">${T.ann}</button></div>`+mbar();
 if(!S.agents.length)return h+`<div class="empty">${T.noAgent}</div>`;
