@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f6e78">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<title>Évaluation du personnel</title>
+<style>
+:root{--bg:#f5f6f8;--ink:#16202b;--mute:#6b7682;--line:#e1e5ea;--pri:#0f6e78;--soft:#e3f1f2;--red:#b4232a;--redsoft:#fbe9ea;--ok:#1d7a3a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+header{background:var(--pri);color:#fff;padding:14px 16px 10px}
+header .org{font-size:12px;opacity:.85;line-height:1.35}
+header h1{font-size:18px;margin:6px 0 2px}
+header .sub{font-size:13px;opacity:.9}
+nav{display:flex;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav button{flex:1;border:0;background:none;padding:12px 2px;font-size:13.5px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent}
+nav button.on{color:var(--pri);border-color:var(--pri)}
+main{padding:12px;max-width:900px;margin:0 auto 40px}
+.mbar{display:flex;align-items:center;justify-content:space-between;margin:2px 0 8px}
+.mbar b{font-size:16px}
+.mbar button{border:1px solid var(--line);background:#fff;border-radius:8px;width:40px;height:34px;font-size:18px}
+.days{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px}
+.day{flex:0 0 auto;width:46px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:5px 0;text-align:center;font-weight:700;font-size:16px;color:var(--ink)}
+.day small{display:block;font-size:10px;font-weight:500;color:var(--mute)}
+.day.we{background:#eef0f3}
+.day.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.day.on small{color:#dff}
+.dot{display:block;width:6px;height:6px;border-radius:3px;margin:3px auto 0;background:transparent}
+.dot.full{background:var(--ok)}.dot.part{background:#d8a400}
+.dayhead{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 10px;gap:8px}
+.dayhead h2{font-size:17px;margin:0}
+.dayhead .info{font-size:12px;color:var(--mute)}
+.dayhead select{font-size:13px;padding:5px;border-radius:8px;border:1px solid var(--line);max-width:150px}
+.agent{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.ahead{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.ahead .nm{font-weight:700;flex:1}
+.badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;background:var(--redsoft);color:var(--red)}
+.avg{font-weight:800;color:var(--pri);min-width:46px;text-align:right}
+.crit{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px;border-bottom:1px dashed #edf0f3}
+.crit .lb{font-size:13.5px;flex:1}
+.crit.na .lb{color:var(--mute)}
+.na-txt{font-size:12px;color:var(--mute);font-style:italic}
+.pts{display:flex;gap:4px}
+.pts button{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:14px;color:var(--ink);padding:0}
+.pts button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.obs{padding:8px 14px 12px}
+.in,.obs input{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:14px;margin:4px 0}
+.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:700;font-size:14px;background:var(--pri);color:#fff}
+.btn.ghost{background:var(--soft);color:var(--pri)}
+.btn.del{background:var(--redsoft);color:var(--red);padding:6px 12px}
+.tablewrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
+table.grid{border-collapse:collapse;font-size:12.5px;min-width:100%}
+table.grid th,table.grid td{border:1px solid var(--line);padding:6px 5px;text-align:center;white-space:nowrap}
+table.grid th{background:#f0f3f5}
+table.grid th.we{background:#e4e8ec}
+table.grid td.nm,table.grid th.nm{position:sticky;left:0;background:#fff;text-align:left;font-weight:700}
+table.grid td.tot{font-weight:800;background:var(--soft);color:var(--pri)}
+.legend,.hint{font-size:12px;color:var(--mute);margin:8px 2px}
+.rank{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.rank .top{display:flex;align-items:center;gap:10px}
+.pos{width:30px;height:30px;border-radius:15px;background:var(--soft);color:var(--pri);font-weight:800;display:flex;align-items:center;justify-content:center}
+.rank .nm{flex:1;font-weight:700}
+.note{font-size:20px;font-weight:800;color:var(--pri)}
+.note small{font-size:12px;color:var(--mute)}
+.mention{font-size:12px;font-weight:700;margin-top:2px}
+.bar{display:flex;align-items:center;gap:8px;font-size:12.5px;margin:4px 0}
+.bar .l{width:46%}
+.bar .t{flex:1;height:8px;background:#edf0f3;border-radius:4px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--pri)}
+.bar .v{width:34px;text-align:right;font-weight:700}
+.meta{font-size:12px;color:var(--mute);margin-top:6px}
+.setting{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 14px 12px;margin-bottom:12px}
+.setting h3{font-size:14px;margin:12px 0 4px}
+.row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed #edf0f3;font-size:14px}
+.row span{flex:1}
+.row input[type=checkbox]{width:20px;height:20px;accent-color:var(--pri)}
+.add{display:flex;gap:8px;margin-top:8px}
+.add .in{margin:0}
+.notice{background:#fbf3dc;color:#6b5500;border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:12px}
+.empty{color:var(--mute);text-align:center;padding:24px}
+@media print{nav,.noprint,.mbar button{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const KEY="evalpro-v1";
+const DEF=[
+{id:"perm",lb:"Permanence (garde)",on:1,garde:1},
+{id:"eff",lb:"Efficacité",on:1},
+{id:"ponct",lb:"Ponctualité (présence à l'heure)",on:1},
+{id:"supp",lb:"Travaux supplémentaires",on:1},
+{id:"motiv",lb:"Motivation / Enthousiasme",on:1},
+{id:"assid",lb:"Assiduité"},
+{id:"qual",lb:"Qualité et fiabilité des résultats"},
+{id:"hyg",lb:"Hygiène et sécurité"},
+{id:"equipe",lb:"Esprit d'équipe"},
+{id:"patients",lb:"Relation avec les patients"},
+{id:"tenue",lb:"Tenue et discipline"}];
+const MOIS=["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"];
+const JR=["Dim","Lun","Mar","Mer","Jeu","Ven","Sam"];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const f1=x=>x===null||x===undefined?"—":(Math.round(x*10)/10).toString().replace(".",",");
+
+let S=load();
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.agents)return s}catch(e){}
+return{setup:0,hospital:"مركز استطباب كيفه",service:"",manager:"",agents:[],crit:DEF,data:{}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+const T0=new Date();
+let ui={tab:"saisie",month:T0.getFullYear()+"-"+pad(T0.getMonth()+1),day:T0.getDate()};
+const ymn=()=>ui.month.split("-").map(Number);
+const nd=()=>{const[y,m]=ymn();return new Date(y,m,0).getDate()};
+const wdOf=d=>{const[y,m]=ymn();return new Date(y,m-1,d).getDay()};
+const M=()=>S.data[ui.month]||(S.data[ui.month]={sc:{},ob:{},g:{}});
+const act=()=>S.crit.filter(c=>c.on);
+const appl=(c,d,a)=>!c.garde||M().g[d]===a;
+const get=(d,a,c)=>((M().sc[d]||{})[a]||{})[c];
+function setv(d,a,c,v){const m=M();m.sc[d]=m.sc[d]||{};m.sc[d][a]=m.sc[d][a]||{};
+if(v===undefined)delete m.sc[d][a][c];else m.sc[d][a][c]=v;save();render()}
+function moyJour(d,a){const v=act().filter(c=>appl(c,d,a)).map(c=>get(d,a,c.id)).filter(x=>x!==undefined);
+return v.length?v.reduce((s,x)=>s+x,0)/v.length:null}
+function stats(aid){const per={};let s=0,k=0;const J=new Set(),n=nd();
+act().forEach(c=>{let a=0,b=0;for(let d=1;d<=n;d++){const v=get(d,aid,c.id);if(v!==undefined&&appl(c,d,aid)){a+=v;b++;J.add(d)}}
+per[c.id]=b?a/b:null;s+=a;k+=b});
+return{per,moy:k?s/k:null,jours:J.size}}
+function mention(n){if(n===null)return["Non évalué","#6b7682"];
+if(n>=16)return["Excellent","#1d7a3a"];if(n>=14)return["Très bien","#2f8a4a"];
+if(n>=12)return["Bien","#0f6e78"];if(n>=10)return["Passable","#a35d00"];return["Insuffisant","#b4232a"]}
+
+function mbar(){const[y,m]=ymn();return`<div class="mbar"><button data-act="pm">‹</button><b>${MOIS[m-1]} ${y}</b><button data-act="nm">›</button></div>`}
+
+function setupView(){return`<header><h1>Évaluation du personnel</h1><div class="sub">Configuration initiale</div></header><main><div class="setting"><h3>Votre service</h3>
+<div dir="rtl" style="font-weight:700;padding:6px 2px">مركز استطباب كيفه</div>
+<input class="in" id="ss" dir="rtl" placeholder="اسم المصلحة (مثال: طب الأطفال)">
+<input class="in" id="sm" dir="rtl" placeholder="اسم المسير">
+<button class="btn" data-act="start" style="margin-top:10px;width:100%">Commencer</button>
+<div class="hint">Les données restent uniquement sur ce téléphone. Faites une sauvegarde chaque mois (onglet Réglages).</div></div></main>`}
+
+function vSaisie(){
+if(!S.agents.length)return`<div class="notice">Ajoutez d'abord vos agents dans l'onglet « Réglages ».</div>`;
+const n=nd();if(ui.day>n)ui.day=n;const d=ui.day;
+let h=mbar()+`<div class="days" id="days">`;
+for(let i=1;i<=n;i++){const w=wdOf(i);const done=S.agents.filter(a=>moyJour(i,a.id)!==null).length;
+h+=`<button class="day ${w%6==0?"we":""} ${i==d?"on":""}" data-day="${i}"><small>${JR[w]}</small>${i}<span class="dot ${done?(done>=S.agents.length?"full":"part"):""}"></span></button>`}
+h+=`</div>`;
+const g=M().g[d]||"";
+h+=`<div class="dayhead"><h2>${JR[wdOf(d)]} ${d}</h2><label class="info">De garde : <select data-gsel><option value="">— personne —</option>${S.agents.map(a=>`<option value="${a.id}" ${g==a.id?"selected":""}>${esc(a.name)}</option>`).join("")}</select></label></div>`;
+S.agents.forEach(a=>{
+const mj=moyJour(d,a.id);
+h+=`<div class="agent"><div class="ahead"><span class="nm">${esc(a.name)}</span>${g==a.id?'<span class="badge">De garde</span>':""}<span class="avg">${mj===null?"":f1(mj)+"/5"}</span></div>`;
+act().forEach(c=>{
+if(!appl(c,d,a.id)){h+=`<div class="crit na"><span class="lb">${esc(c.lb)}</span><span class="na-txt">Pas de garde ce jour</span></div>`;return}
+const v=get(d,a.id,c.id);
+h+=`<div class="crit"><span class="lb">${esc(c.lb)}</span><span class="pts">`+[0,1,2,3,4,5].map(p=>`<button class="${v===p?"on":""}" data-a="${a.id}" data-c="${c.id}" data-p="${p}">${p}</button>`).join("")+`</span></div>`});
+const o=((M().ob[d]||{})[a.id])||"";
+h+=`<div class="obs"><input placeholder="Observation (facultatif)" data-obs="${a.id}" value="${esc(o)}"></div></div>`});
+return h}
+
+function vTableau(){
+if(!S.agents.length)return`<div class="empty">Aucun agent.</div>`;
+const n=nd();let h=mbar()+`<div class="tablewrap"><table class="grid"><tr><th class="nm">Agent</th>`;
+for(let d=1;d<=n;d++)h+=`<th class="${wdOf(d)%6==0?"we":""}">${JR[wdOf(d)][0]}<br>${d}</th>`;
+h+=`<th>Moy./5</th><th>/20</th></tr>`;
+S.agents.forEach(a=>{const s=stats(a.id);h+=`<tr><td class="nm">${esc(a.name)}</td>`;
+for(let d=1;d<=n;d++){const m=moyJour(d,a.id);
+h+=`<td style="${m===null?"":"background:hsl("+(m/5*120)+",55%,90%)"}">${m===null?(M().g[d]==a.id?"G":""):f1(m)}</td>`}
+h+=`<td class="tot">${f1(s.moy)}</td><td class="tot">${s.moy===null?"—":f1(s.moy*4)}</td></tr>`});
+return h+`</table></div><div class="legend">Chaque case = moyenne du jour sur 5. G = jour de garde non encore noté. Faites glisser le tableau pour voir tous les jours.</div>`}
+
+function vClass(){
+const L=S.agents.map(a=>({a,s:stats(a.id)})).sort((x,y)=>(y.s.moy??-1)-(x.s.moy??-1));
+if(!L.length||L.every(x=>x.s.moy===null))return mbar()+`<div class="empty">Aucune note pour ce mois. Commencez par l'onglet « Saisie ».</div>`;
+let h=mbar(),r=0;
+L.forEach(({a,s})=>{if(s.moy!==null)r++;
+const n20=s.moy===null?null:s.moy*4,[mt,mc]=mention(n20);
+h+=`<div class="rank"><div class="top"><span class="pos">${s.moy===null?"–":r}</span><span class="nm">${esc(a.name)}<div class="mention" style="color:${mc}">${mt}</div></span><span class="note">${n20===null?"—":f1(n20)}<small> /20</small></span></div><div>`;
+act().forEach(c=>{const v=s.per[c.id];h+=`<div class="bar"><span class="l">${esc(c.lb)}</span><span class="t"><i style="width:${v===null?0:v/5*100}%"></i></span><span class="v">${f1(v)}</span></div>`});
+h+=`</div><div class="meta">Jours notés : ${s.jours}</div></div>`});
+return h+`<div class="legend">Note /20 = moyenne des notes du mois (sur 5) × 4. Excellent ≥ 16 · Très bien ≥ 14 · Bien ≥ 12 · Passable ≥ 10 · Insuffisant &lt; 10.</div><button class="btn noprint" data-act="print" style="width:100%">Imprimer / Enregistrer en PDF</button>`}
+
+function vReg(){
+let h=`<div class="setting"><h3>Service</h3>
+<input class="in" dir="rtl" data-f="service" placeholder="اسم المصلحة" value="${esc(S.service)}">
+<input class="in" dir="rtl" data-f="manager" placeholder="اسم المسير" value="${esc(S.manager)}"></div>`;
+h+=`<div class="setting"><h3>Agents (${S.agents.length})</h3>`;
+S.agents.forEach(a=>{h+=`<div class="row"><span>${esc(a.name)}</span><button class="btn del" data-act="delag" data-id="${a.id}">Supprimer</button></div>`});
+h+=`<div class="add"><input class="in" id="newag" placeholder="Nom de l'agent"><button class="btn" data-act="addag">Ajouter</button></div></div>`;
+h+=`<div class="setting"><h3>Critères notés chaque jour</h3><div class="hint">Cochez les critères à utiliser (note de 0 à 5). Le critère « Permanence » n'est noté que le jour de garde de l'agent.</div>`;
+S.crit.forEach(c=>{h+=`<div class="row"><input type="checkbox" data-crit="${c.id}" ${c.on?"checked":""}><span>${esc(c.lb)}</span>${c.id[0]=="c"&&c.id!="ctx"?`<button class="btn del" data-act="delcrit" data-id="${c.id}">×</button>`:""}</div>`});
+h+=`<div class="add"><input class="in" id="newcr" placeholder="Nouveau critère"><button class="btn" data-act="addcrit">Ajouter</button></div></div>`;
+h+=`<div class="setting"><h3>Sauvegarde</h3><div class="hint">Les données sont sur ce téléphone seulement. Enregistrez un fichier et envoyez-le-vous sur WhatsApp. Si vous changez de téléphone, restaurez-le ici.</div>
+<button class="btn ghost" data-act="backup" style="width:100%;margin-bottom:8px">Télécharger la sauvegarde</button>
+<button class="btn ghost" data-act="restore" style="width:100%">Restaurer une sauvegarde</button>
+<input type="file" id="rf" accept=".json,application/json" style="display:none"></div>`;
+h+=`<div class="setting"><h3>Barème</h3><div class="hint">0 = très insuffisant · 1 = insuffisant · 2 = passable · 3 = bien · 4 = très bien · 5 = excellent. Toucher une note déjà choisie l'efface.</div></div>`;
+return h}
+
+function render(){
+if(!S.setup){$("#app").innerHTML=setupView();return}
+const y0=scrollY,ds=$("#days"),sl=ds?ds.scrollLeft:null;
+const[y,m]=ymn();
+const tabs=[["saisie","Saisie"],["tableau","Tableau"],["classement","Classement"],["reglages","Réglages"]];
+const body=ui.tab=="saisie"?vSaisie():ui.tab=="tableau"?vTableau():ui.tab=="classement"?vClass():vReg();
+$("#app").innerHTML=`<header><div class="org" dir="rtl" style="font-size:14px"><b>مركز استطباب كيفه</b><br>مصلحة : ${esc(S.service)}${S.manager?" · "+esc(S.manager):""}</div><h1>Évaluation du personnel</h1><div class="sub">${MOIS[m-1]} ${y} · notes de 0 à 5</div></header><nav>${tabs.map(([k,l])=>`<button data-tab="${k}" class="${ui.tab==k?"on":""}">${l}</button>`).join("")}</nav><main>${body}</main>`;
+const nd2=$("#days");
+if(nd2){if(sl!==null)nd2.scrollLeft=sl;else{const on=nd2.querySelector(".on");if(on)nd2.scrollLeft=on.offsetLeft-nd2.clientWidth/2+23}}
+scrollTo(0,y0)}
+
+function shiftMonth(k){const[y,m]=ymn();const dt=new Date(y,m-1+k,1);ui.month=dt.getFullYear()+"-"+pad(dt.getMonth()+1);ui.day=1;render()}
+function backup(){const b=new Blob([JSON.stringify(S)],{type:"application/json"});const a=document.createElement("a");
+a.href=URL.createObjectURL(b);a.download="sauvegarde-evaluation-"+new Date().toISOString().slice(0,10)+".json";
+document.body.appendChild(a);a.click();a.remove()}
+
+document.addEventListener("click",e=>{
+const t=e.target.closest("button");if(!t)return;const D=t.dataset;
+if(D.tab){ui.tab=D.tab;render();scrollTo(0,0);return}
+if(D.day){ui.day=+D.day;render();scrollTo(0,0);return}
+if(D.p!==undefined){const p=+D.p,cur=get(ui.day,D.a,D.c);setv(ui.day,D.a,D.c,cur===p?undefined:p);return}
+switch(D.act){
+case"start":{const sv=$("#ss").value.trim();if(!sv){alert("اكتب اسم المصلحة.");return}
+S.hospital="مركز استطباب كيفه";S.service=sv;S.manager=$("#sm").value.trim();S.setup=1;ui.tab="reglages";save();render();break}
+case"pm":shiftMonth(-1);break;
+case"nm":shiftMonth(1);break;
+case"addag":{const v=$("#newag").value.trim();if(!v)return;S.agents.push({id:"a"+Date.now(),name:v});save();render();break}
+case"delag":if(confirm("Supprimer cet agent ? Ses notes ne seront plus affichées.")){S.agents=S.agents.filter(a=>a.id!=D.id);save();render()}break;
+case"addcrit":{const v=$("#newcr").value.trim();if(!v)return;S.crit.push({id:"c"+Date.now(),lb:v,on:1});save();render();break}
+case"delcrit":if(confirm("Supprimer ce critère ?")){S.crit=S.crit.filter(c=>c.id!=D.id);save();render()}break;
+case"backup":backup();break;
+case"restore":$("#rf").click();break;
+case"print":window.print();break}
+});
+document.addEventListener("change",e=>{
+const t=e.target,D=t.dataset||{};
+if(D.obs!==undefined){const m=M(),d=ui.day;m.ob[d]=m.ob[d]||{};const v=t.value.trim();if(v)m.ob[d][D.obs]=v;else delete m.ob[d][D.obs];save();return}
+if(D.gsel!==undefined){const m=M();if(t.value)m.g[ui.day]=t.value;else delete m.g[ui.day];save();render();return}
+if(D.crit){const c=S.crit.find(x=>x.id==D.crit);if(c){c.on=t.checked?1:0;save()}return}
+if(D.f){S[D.f]=t.value.trim();save();render();return}
+if(t.id=="rf"&&t.files[0]){const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);
+if(!o.agents||!o.crit)throw 0;if(confirm("Remplacer toutes les données actuelles par cette sauvegarde ?")){S=o;save();render()}}
+catch(x){alert("Fichier invalide.")}};r.readAsText(t.files[0])}
+});
+render();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
