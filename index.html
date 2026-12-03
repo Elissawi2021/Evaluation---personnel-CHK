@@ -8,18 +8,18 @@
 <link rel="icon" href="icon.svg">
 <title>Évaluation du personnel</title>
 <style>
-:root{--bg:#f5f6f8;--ink:#16202b;--mute:#6b7682;--line:#e1e5ea;--pri:#0f6e78;--soft:#e3f1f2;--red:#b4232a;--redsoft:#fbe9ea;--ok:#1d7a3a}
+:root{--bg:#f5f6f8;--ink:#16202b;--mute:#6b7682;--line:#e1e5ea;--pri:#0f6e78;--soft:#e3f1f2;--red:#b4232a;--redsoft:#fbe9ea;--ok:#1d7a3a;--amb:#fbf3dc}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
 header{background:var(--pri);color:#fff;padding:14px 16px 10px;position:relative}
-header .org{font-size:14px;opacity:.9;line-height:1.45;padding-inline-end:70px}
+header .org{font-size:14px;opacity:.9;line-height:1.45;padding-inline-end:76px}
 header h1{font-size:18px;margin:6px 0 2px}
 header .sub{font-size:13px;opacity:.9}
-.lang{position:absolute;top:12px;inset-inline-end:12px;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.12);color:#fff;border-radius:8px;padding:6px 10px;font-weight:700;font-size:13px}
+.lang{position:absolute;z-index:3;top:12px;inset-inline-end:12px;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.12);color:#fff;border-radius:8px;padding:6px 10px;font-weight:700;font-size:13px}
 nav{display:flex;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-nav button{flex:1;border:0;background:none;padding:12px 2px;font-size:13.5px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent}
+nav button{flex:1;border:0;background:none;padding:12px 1px;font-size:12.5px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent}
 nav button.on{color:var(--pri);border-color:var(--pri)}
-main{padding:12px;max-width:900px;margin:0 auto 40px}
+main{padding:12px;max-width:900px;margin:0 auto 10px}
 .mbar{display:flex;align-items:center;justify-content:space-between;margin:2px 0 8px}
 .mbar b{font-size:16px}
 .mbar button{border:1px solid var(--line);background:#fff;border-radius:8px;width:40px;height:34px;font-size:18px}
@@ -31,15 +31,21 @@ main{padding:12px;max-width:900px;margin:0 auto 40px}
 .day.on small{color:#dff}
 .dot{display:block;width:6px;height:6px;border-radius:3px;margin:3px auto 0;background:transparent}
 .dot.full{background:var(--ok)}.dot.part{background:#d8a400}
-.dayhead{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 10px;gap:8px}
+.dayhead{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 8px;gap:8px}
 .dayhead h2{font-size:17px;margin:0}
 .dayhead .info{font-size:12px;color:var(--mute)}
-.dayhead select{font-size:13px;padding:5px;border-radius:8px;border:1px solid var(--line);max-width:150px}
+select{font-size:13px;padding:6px;border-radius:8px;border:1px solid var(--line);background:#fff;max-width:170px}
 .agent{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
-.ahead{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.agent.off{background:#fafafa}
+.ahead{display:flex;align-items:center;gap:8px;padding:12px 14px 8px}
 .ahead .nm{font-weight:700;flex:1}
+.small{display:block;font-size:11.5px;font-weight:500;color:var(--mute)}
 .badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;background:var(--redsoft);color:var(--red)}
 .avg{font-weight:800;color:var(--pri);min-width:46px;text-align:end}
+.stbar{display:flex;gap:6px;padding:0 14px 10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:16px;padding:5px 11px;font-size:12.5px;font-weight:600;color:var(--mute)}
+.chip.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.chip.on.x{background:#8a6d00;border-color:#8a6d00}
 .crit{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px;border-bottom:1px dashed #edf0f3}
 .crit .lb{font-size:13.5px;flex:1}
 .crit.na .lb{color:var(--mute)}
@@ -47,12 +53,15 @@ main{padding:12px;max-width:900px;margin:0 auto 40px}
 .pts{display:flex;gap:4px;direction:ltr}
 .pts button{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:14px;color:var(--ink);padding:0}
 .pts button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
-.obs{padding:8px 14px 12px}
-.in,.obs input{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:14px;margin:4px 0}
+.obs{display:flex;gap:8px;padding:8px 14px 12px;align-items:center}
+.obs input{flex:1}
+.in,.obs input{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:14px;margin:4px 0;background:#fff}
 .btn{border:0;border-radius:10px;padding:11px 16px;font-weight:700;font-size:14px;background:var(--pri);color:#fff}
 .btn.ghost{background:var(--soft);color:var(--pri)}
 .btn.del{background:var(--redsoft);color:var(--red);padding:6px 12px}
+.btn.sm{padding:8px 12px;font-size:13px;white-space:nowrap}
 .btn.sel{outline:3px solid #9fd3d8}
+.btn.full{width:100%;margin:4px 0}
 .tablewrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
 table.grid{border-collapse:collapse;font-size:12.5px;min-width:100%}
 table.grid th,table.grid td{border:1px solid var(--line);padding:6px 5px;text-align:center;white-space:nowrap}
@@ -60,12 +69,13 @@ table.grid th{background:#f0f3f5}
 table.grid th.we{background:#e4e8ec}
 table.grid td.nm,table.grid th.nm{position:sticky;inset-inline-start:0;background:#fff;text-align:start;font-weight:700}
 table.grid td.tot{font-weight:800;background:var(--soft);color:var(--pri)}
+table.grid td.xs{background:#eceff2;color:#6b5500;font-weight:700}
 .legend,.hint{font-size:12px;color:var(--mute);margin:8px 2px;line-height:1.5}
 .rank{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
 .rank .top{display:flex;align-items:center;gap:10px}
-.pos{width:30px;height:30px;border-radius:15px;background:var(--soft);color:var(--pri);font-weight:800;display:flex;align-items:center;justify-content:center}
+.pos{width:30px;height:30px;border-radius:15px;background:var(--soft);color:var(--pri);font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
 .rank .nm{flex:1;font-weight:700}
-.note{font-size:20px;font-weight:800;color:var(--pri);direction:ltr}
+.note{font-size:20px;font-weight:800;color:var(--pri);direction:ltr;white-space:nowrap}
 .note small{font-size:12px;color:var(--mute)}
 .mention{font-size:12px;font-weight:700;margin-top:2px}
 .bar{display:flex;align-items:center;gap:8px;font-size:12.5px;margin:4px 0}
@@ -78,20 +88,58 @@ table.grid td.tot{font-weight:800;background:var(--soft);color:var(--pri)}
 .setting h3{font-size:14px;margin:12px 0 4px}
 .row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed #edf0f3;font-size:14px}
 .row span{flex:1}
-.row input[type=checkbox]{width:20px;height:20px;accent-color:var(--pri)}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--pri)}
 .add{display:flex;gap:8px;margin-top:8px}
 .add .in{margin:0}
 .two{display:flex;gap:8px}
-.two .btn{flex:1}
-.notice{background:#fbf3dc;color:#6b5500;border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:12px}
+.two>*{flex:1}
+.agc{border:1px solid var(--line);border-radius:12px;padding:6px 10px;margin:8px 0;background:#fbfcfd}
+.agrow{display:flex;gap:6px;align-items:center}
+.agrow .in{margin:3px 0}
+.ar{border:1px solid var(--line);background:#fff;border-radius:8px;width:34px;height:36px;font-size:15px;flex:0 0 auto}
+.chk{display:flex;align-items:center;gap:8px;font-size:13px;padding:4px 0;color:#38434e}
+.notice{background:var(--amb);color:#6b5500;border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:12px}
+.notice .btn{margin-top:8px}
 .empty{color:var(--mute);text-align:center;padding:24px}
-@media print{nav,.noprint,.lang,.mbar button{display:none!important}body{background:#fff}}
+.toggle{display:flex;gap:6px;margin-bottom:10px}
+.toggle button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px;font-weight:700;color:var(--mute)}
+.toggle button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.report{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.rhead{text-align:center;line-height:1.6;margin-bottom:12px}
+.rhead h2{font-size:17px;margin:8px 0 2px}
+table.rep{border-collapse:collapse;width:100%;font-size:11.5px}
+table.rep th,table.rep td{border:1px solid #c9d0d6;padding:5px 3px;text-align:center}
+table.rep th{background:#eef2f4}
+table.rep td.n{text-align:start}
+.obsl{font-size:12.5px;line-height:1.6;margin:4px 0 0;padding-inline-start:18px}
+.sig{display:flex;justify-content:space-between;gap:20px;margin-top:26px;text-align:center;font-size:13px}
+.sig div{flex:1;min-height:80px;font-weight:700}
+.sig small{display:block;font-weight:500;margin-top:4px}
+.svcc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.svcc .top{display:flex;align-items:center;gap:10px}
+.svcc .nm{flex:1;font-weight:700}
+.lock{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;background:var(--pri);color:#fff}
+.lock h2{margin:10px 0 4px;font-size:18px}
+.dots{display:flex;gap:14px;margin:18px 0 8px;direction:ltr}
+.dots i{width:16px;height:16px;border-radius:8px;border:2px solid #fff}
+.dots i.f{background:#fff}
+.err{min-height:20px;font-size:13px;color:#ffd6d6}
+.kp{display:grid;grid-template-columns:repeat(3,74px);gap:14px;margin-top:10px;direction:ltr}
+.kp button{height:64px;border-radius:32px;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:24px;font-weight:600}
+.foot{text-align:center;font-size:12px;color:var(--mute);padding:16px 12px 24px}
+@media print{
+header,nav,.noprint,.lang,.mbar,.toggle{display:none!important}
+body{background:#fff}main{padding:0;max-width:none}
+.report{border:0;padding:0}
+.tablewrap{overflow:visible;border:0}
+.svcc,.rank{break-inside:avoid}
+}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script>
-const KEY="evalpro-v1";
+const KEY="evalpro-v1",DKEY="evalpro-dir";
 const DEF=[
 {id:"perm",on:1,garde:1},{id:"eff",on:1},{id:"ponct",on:1},{id:"supp",on:1},{id:"motiv",on:1},
 {id:"assid"},{id:"qual"},{id:"hyg"},{id:"equipe"},{id:"patients"},{id:"tenue"}];
@@ -103,106 +151,151 @@ fr:{
 center:"Centre Hospitalier de Kiffa",svc:"Service",title:"Évaluation du personnel",sub:"notes de 0 à 5",setupSub:"Configuration initiale",
 yourSvc:"Votre service",svcPh:"Nom du service (ex : Pédiatrie)",mgrPh:"Nom du responsable",start:"Commencer",
 setupHint:"Les données restent uniquement sur ce téléphone. Faites une sauvegarde chaque mois (onglet Réglages).",
-needSvc:"Indiquez le nom du service.",tabs:["Saisie","Tableau","Classement","Réglages"],
+needSvc:"Indiquez le nom du service.",tabs:["Saisie","Tableau","Classement","Rapport","Réglages"],
 addFirst:"Ajoutez d'abord vos agents dans l'onglet « Réglages ».",onDuty:"De garde :",nobody:"— personne —",badge:"De garde",
-noGarde:"Pas de garde ce jour",obs:"Observation (facultatif)",noAgent:"Aucun agent.",agent:"Agent",avg:"Moy./5",G:"G",
-legT:"Chaque case = moyenne du jour sur 5. G = jour de garde non encore noté. Faites glisser le tableau pour voir tous les jours.",
+noGarde:"Pas de garde ce jour",obs:"Observation (facultatif)",noAgent:"Aucun agent.",agent:"Agent",avg:"Moy./5",
+L:{g:"G",abs:"A",cong:"C",mal:"M"},stLb:["Présent","Absent","Congé","Malade"],all5:"Tout à 5",day5:"Mettre 5 à tous les présents",
+legT:"Chaque case = moyenne du jour sur 5. G = garde non notée · A = absent · C = congé · M = malade. Faites glisser le tableau pour voir tous les jours.",
 noNotes:"Aucune note pour ce mois. Commencez par l'onglet « Saisie ».",days:"Jours notés :",
 legR:"Note /20 = moyenne des notes du mois (sur 5) × 4. Excellent ≥ 16 · Très bien ≥ 14 · Bien ≥ 12 · Passable ≥ 10 · Insuffisant < 10.",
-print:"Imprimer / Enregistrer en PDF",ment:["Non évalué","Excellent","Très bien","Bien","Passable","Insuffisant"],
-lang:"Langue",agents:"Agents",del:"Supprimer",agPh:"Nom de l'agent",add:"Ajouter",
+ment:["Non évalué","Excellent","Très bien","Bien","Passable","Insuffisant"],
+lang:"Langue",agents:"Agents",del:"Supprimer",agPh:"Nom de l'agent",rolePh:"Fonction (ex : Infirmier)",matPh:"Matricule",add:"Ajouter",inGarde:"Fait la garde",
 critT:"Critères notés chaque jour",critH:"Cochez les critères à utiliser (note de 0 à 5). Le critère « Permanence » n'est noté que le jour de garde de l'agent.",critPh:"Nouveau critère",
-bkT:"Sauvegarde",bkH:"Les données sont sur ce téléphone seulement. Enregistrez un fichier et envoyez-le-vous sur WhatsApp. Si vous changez de téléphone, restaurez-le ici.",
+bkT:"Sauvegarde",bkH:"Les données sont sur ce téléphone seulement. Enregistrez un fichier et envoyez-le-vous sur WhatsApp (et au Directeur en fin de mois). Si vous changez de téléphone, restaurez-le ici.",
 bk:"Télécharger la sauvegarde",rs:"Restaurer une sauvegarde",scT:"Barème",
 sc:"0 = très insuffisant · 1 = insuffisant · 2 = passable · 3 = bien · 4 = très bien · 5 = excellent. Toucher une note déjà choisie l'efface.",
 cDelAg:"Supprimer cet agent ? Ses notes ne seront plus affichées.",cDelCr:"Supprimer ce critère ?",cRs:"Remplacer toutes les données actuelles par cette sauvegarde ?",bad:"Fichier invalide.",
+rzT:"Réinitialiser",rzH:"Efface tous les agents, notes et réglages de ce téléphone. Faites d'abord une sauvegarde si besoin.",rz:"Effacer toutes les données",rz1:"Effacer TOUTES les données de ce téléphone ?",rz2:"Confirmez : cette action est définitive.",
+bkRem:"Aucune sauvegarde depuis plus d'un mois. Téléchargez-la et envoyez-la-vous sur WhatsApp.",bkNow:"Sauvegarder maintenant",
+gT:"Garde automatique",gH:"Les agents cochés « Fait la garde » sont mis de garde à tour de rôle, un par jour, dans l'ordre de la liste (flèches ↑↓).",gStart:"De garde le 1er :",gGo:"Générer la garde de ce mois",gConf:"Remplacer la garde déjà saisie pour ce mois ?",gNone:"Aucun agent ne fait la garde.",gDone:"Garde du mois générée.",
+pinT:"Code de verrouillage",pinH:"Protège l'application par un code à 4 chiffres. En cas d'oubli, il faut effacer les données : gardez toujours une sauvegarde.",pinPh:"Nouveau code (4 chiffres)",pinPh2:"Confirmer le code",pinSet:"Enregistrer le code",pinDel:"Supprimer le code",pinBad:"Le code doit contenir 4 chiffres, identiques dans les deux champs.",pinOk:"Code enregistré.",pinOn:"Code activé ✓",pinOff:"Aucun code",lockT:"Entrez votre code",lockBad:"Code incorrect",
+mon:"Mensuel",ann:"Annuel",repTitle:"Rapport mensuel d'évaluation du personnel",annTitle:"Bilan annuel d'évaluation du personnel",year:"Année",rk:"Rang",jn:"Jours notés",ab:"Abs.",cg:"Congé",ml:"Malade",mt:"Mention",obsT:"Observations",noObs:"Aucune observation.",sigC:"Le Chef de service",sigD:"Le Directeur",doneAt:"Kiffa, le",yr:"Moy. annuelle",respo:"Responsable",printRep:"Imprimer / Enregistrer en PDF",
+dirT:"Espace Direction",dirOpen:"Espace Direction (administration)",dirH:"Importez les fichiers de sauvegarde envoyés par les chefs de service pour comparer les services. Les fichiers restent sur ce téléphone ; réimporter le fichier d'un service remplace l'ancien.",imp:"Importer des fichiers",back:"← Retour",bySvc:"Par service",allRank:"Classement général",nbAg:"agent(s) évalué(s)",best:"Meilleur :",noFiles:"Aucun fichier importé.",rmSvc:"Retirer ce service ?",impOk:"fichier(s) importé(s).",dirRep:"Synthèse des services",
 months:["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"],
 wd:["Dim","Lun","Mar","Mer","Jeu","Ven","Sam"],wd1:["D","L","M","M","J","V","S"]},
 ar:{
 center:"مركز استطباب كيفه",svc:"مصلحة",title:"تقييم الموظفين",sub:"التنقيط من 0 إلى 5",setupSub:"الإعداد الأولي",
 yourSvc:"مصلحتك",svcPh:"اسم المصلحة (مثال: طب الأطفال)",mgrPh:"اسم المسير",start:"ابدأ",
 setupHint:"البيانات تبقى في هذا الهاتف فقط. احفظ نسخة احتياطية كل شهر (تبويب الإعدادات).",
-needSvc:"اكتب اسم المصلحة.",tabs:["التنقيط","الجدول","الترتيب","الإعدادات"],
+needSvc:"اكتب اسم المصلحة.",tabs:["التنقيط","الجدول","الترتيب","التقرير","الإعدادات"],
 addFirst:"أضف موظفيك أولاً من تبويب «الإعدادات».",onDuty:"المداوم :",nobody:"— لا أحد —",badge:"مداوم",
-noGarde:"ليس مداوماً هذا اليوم",obs:"ملاحظة (اختياري)",noAgent:"لا يوجد موظفون.",agent:"الموظف",avg:"المعدل/5",G:"م",
-legT:"كل خانة = معدل اليوم من 5. م = يوم مداومة لم يُنقَّط بعد. اسحب الجدول جانبياً لرؤية كل الأيام.",
+noGarde:"ليس مداوماً هذا اليوم",obs:"ملاحظة (اختياري)",noAgent:"لا يوجد موظفون.",agent:"الموظف",avg:"المعدل/5",
+L:{g:"د",abs:"غ",cong:"ع",mal:"م"},stLb:["حاضر","غائب","عطلة","مريض"],all5:"الكل 5",day5:"وضع 5 لكل الحاضرين",
+legT:"كل خانة = معدل اليوم من 5. د = يوم مداومة لم يُنقَّط · غ = غائب · ع = عطلة · م = مريض. اسحب الجدول جانبياً لرؤية كل الأيام.",
 noNotes:"لا توجد نقاط لهذا الشهر. ابدأ من تبويب «التنقيط».",days:"الأيام المنقَّطة :",
 legR:"النقطة من 20 = معدل نقاط الشهر (من 5) × 4. ممتاز ≥ 16 · جيد جداً ≥ 14 · جيد ≥ 12 · مقبول ≥ 10 · ضعيف < 10.",
-print:"طباعة / حفظ PDF",ment:["غير مقيَّم","ممتاز","جيد جداً","جيد","مقبول","ضعيف"],
-lang:"اللغة",agents:"الموظفون",del:"حذف",agPh:"اسم الموظف",add:"إضافة",
+ment:["غير مقيَّم","ممتاز","جيد جداً","جيد","مقبول","ضعيف"],
+lang:"اللغة",agents:"الموظفون",del:"حذف",agPh:"اسم الموظف",rolePh:"الوظيفة (مثال: ممرض)",matPh:"الرقم الوظيفي",add:"إضافة",inGarde:"يشارك في المداومة",
 critT:"معايير التنقيط اليومي",critH:"اختر المعايير المستعملة (نقطة من 0 إلى 5). معيار «المداومة» لا يُنقَّط إلا في يوم مداومة الموظف.",critPh:"معيار جديد",
-bkT:"النسخة الاحتياطية",bkH:"البيانات محفوظة في هذا الهاتف فقط. نزّل ملف النسخة وأرسله لنفسك على واتساب. إذا غيّرت هاتفك، استرجعه من هنا.",
+bkT:"النسخة الاحتياطية",bkH:"البيانات محفوظة في هذا الهاتف فقط. نزّل ملف النسخة وأرسله لنفسك على واتساب (وللمدير آخر الشهر). إذا غيّرت هاتفك، استرجعه من هنا.",
 bk:"تنزيل النسخة الاحتياطية",rs:"استرجاع نسخة احتياطية",scT:"سلّم التنقيط",
 sc:"0 = ضعيف جداً · 1 = ضعيف · 2 = مقبول · 3 = جيد · 4 = جيد جداً · 5 = ممتاز. الضغط على نقطة مختارة يمسحها.",
 cDelAg:"حذف هذا الموظف؟ لن تظهر نقاطه بعد ذلك.",cDelCr:"حذف هذا المعيار؟",cRs:"استبدال كل البيانات الحالية بهذه النسخة؟",bad:"ملف غير صالح.",
+rzT:"إعادة الضبط",rzH:"يمسح كل الموظفين والنقاط والإعدادات من هذا الهاتف. نزّل نسخة احتياطية أولاً إذا احتجت إليها.",rz:"مسح كل البيانات",rz1:"مسح كل البيانات من هذا الهاتف؟",rz2:"تأكيد أخير: لا يمكن التراجع عن هذا.",
+bkRem:"مرّ أكثر من شهر دون نسخة احتياطية. نزّلها وأرسلها لنفسك على واتساب.",bkNow:"نسخ احتياطي الآن",
+gT:"المداومة التلقائية",gH:"الموظفون المؤشَّر عليهم «يشارك في المداومة» يداومون بالتناوب، واحد كل يوم، حسب ترتيب القائمة (الأسهم ↑↓).",gStart:"المداوم يوم 1 :",gGo:"توزيع مداومة هذا الشهر",gConf:"استبدال المداومة المسجلة لهذا الشهر؟",gNone:"لا يوجد موظف يشارك في المداومة.",gDone:"تم توزيع مداومة الشهر.",
+pinT:"الرمز السري",pinH:"يحمي التطبيق برمز من 4 أرقام. إذا نسيته يجب مسح البيانات، فاحتفظ دائماً بنسخة احتياطية.",pinPh:"رمز جديد (4 أرقام)",pinPh2:"تأكيد الرمز",pinSet:"حفظ الرمز",pinDel:"حذف الرمز",pinBad:"يجب أن يتكون الرمز من 4 أرقام، متطابقة في الخانتين.",pinOk:"تم حفظ الرمز.",pinOn:"الرمز مفعَّل ✓",pinOff:"لا يوجد رمز",lockT:"أدخل رمزك السري",lockBad:"رمز خاطئ",
+mon:"شهري",ann:"سنوي",repTitle:"التقرير الشهري لتقييم الموظفين",annTitle:"الحصيلة السنوية لتقييم الموظفين",year:"سنة",rk:"الرتبة",jn:"أيام منقَّطة",ab:"غياب",cg:"عطلة",ml:"مرض",mt:"التقدير",obsT:"الملاحظات",noObs:"لا توجد ملاحظات.",sigC:"رئيس المصلحة",sigD:"المدير",doneAt:"كيفه، بتاريخ",yr:"المعدل السنوي",respo:"المسير",printRep:"طباعة / حفظ PDF",
+dirT:"فضاء الإدارة",dirOpen:"فضاء الإدارة (المدير)",dirH:"استورد ملفات النسخ الاحتياطية التي يرسلها رؤساء المصالح لمقارنة المصالح. الملفات تبقى في هذا الهاتف، وإعادة استيراد ملف مصلحة يستبدل القديم.",imp:"استيراد ملفات",back:"→ رجوع",bySvc:"حسب المصلحة",allRank:"الترتيب العام",nbAg:"موظف مقيَّم",best:"الأفضل :",noFiles:"لم يتم استيراد أي ملف.",rmSvc:"حذف هذه المصلحة؟",impOk:"ملف/ملفات تم استيرادها.",dirRep:"حصيلة المصالح",
 months:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],
 wd:["أحد","إثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"],wd1:["ح","ن","ث","ر","خ","ج","س"]}};
 
 const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pad=n=>String(n).padStart(2,"0");
 const f1=x=>x===null||x===undefined?"—":(Math.round(x*10)/10).toString().replace(".",",");
+const DAY=864e5;
 
-let S=load();
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.agents){if(!s.lang)s.lang="fr";return s}}catch(e){}
-return{setup:0,lang:"ar",hospital:"مركز استطباب كيفه",service:"",manager:"",agents:[],crit:DEF.map(c=>Object.assign({},c)),data:{}}}
+let S=load(),DR=loadD();
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.agents){if(!s.lang)s.lang="fr";if(!s.created)s.created=Date.now();return s}}catch(e){}
+return{setup:0,lang:"ar",hospital:"مركز استطباب كيفه",service:"",manager:"",agents:[],crit:DEF.map(c=>Object.assign({},c)),data:{},created:Date.now()}}
+function loadD(){try{const d=JSON.parse(localStorage.getItem(DKEY));if(d&&d.files)return d}catch(e){}return{files:[]}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function saveD(){try{localStorage.setItem(DKEY,JSON.stringify(DR))}catch(e){alert("Stockage plein / الذاكرة ممتلئة")}}
 const t=()=>TX[S.lang]||TX.fr;
 const clb=c=>(CL[S.lang]||CL.fr)[c.id]||c.lb||c.id;
 function applyDir(){const ar=S.lang=="ar";document.documentElement.lang=ar?"ar":"fr";document.documentElement.dir=ar?"rtl":"ltr";document.title=t().title}
 
 const T0=new Date();
-let ui={tab:"saisie",month:T0.getFullYear()+"-"+pad(T0.getMonth()+1),day:T0.getDate()};
-const ymn=()=>ui.month.split("-").map(Number);
-const nd=()=>{const[y,m]=ymn();return new Date(y,m,0).getDate()};
-const wdOf=d=>{const[y,m]=ymn();return new Date(y,m-1,d).getDay()};
-const M=()=>S.data[ui.month]||(S.data[ui.month]={sc:{},ob:{},g:{}});
-const act=()=>S.crit.filter(c=>c.on);
-const appl=(c,d,a)=>!c.garde||M().g[d]===a;
-const get=(d,a,c)=>((M().sc[d]||{})[a]||{})[c];
-function setv(d,a,c,v){const m=M();m.sc[d]=m.sc[d]||{};m.sc[d][a]=m.sc[d][a]||{};
-if(v===undefined)delete m.sc[d][a][c];else m.sc[d][a][c]=v;save();render()}
-function moyJour(d,a){const v=act().filter(c=>appl(c,d,a)).map(c=>get(d,a,c.id)).filter(x=>x!==undefined);
+let ui={view:"app",tab:"saisie",rep:"m",month:T0.getFullYear()+"-"+pad(T0.getMonth()+1),day:T0.getDate(),locked:!!(S.setup&&S.pin),pin:"",pinErr:0,hid:0};
+
+/* ---- calculs (valables pour n'importe quel fichier) ---- */
+const ndk=k=>{const[y,m]=k.split("-").map(Number);return new Date(y,m,0).getDate()};
+const MD=(st,k)=>{const m=(st.data||{})[k]||{};return{sc:m.sc||{},ob:m.ob||{},g:m.g||{},st:m.st||{}}};
+const actOf=st=>(st.crit||[]).filter(c=>c.on);
+const stOf=(st,k,d,a)=>(MD(st,k).st[d]||{})[a]||"";
+function dayAvgOf(st,k,d,a){if(stOf(st,k,d,a))return null;const m=MD(st,k),sc=(m.sc[d]||{})[a]||{};
+const v=actOf(st).filter(c=>!c.garde||m.g[d]===a).map(c=>sc[c.id]).filter(x=>x!==undefined);
 return v.length?v.reduce((s,x)=>s+x,0)/v.length:null}
-function stats(aid){const per={};let s=0,k=0;const J=new Set(),n=nd();
-act().forEach(c=>{let a=0,b=0;for(let d=1;d<=n;d++){const v=get(d,aid,c.id);if(v!==undefined&&appl(c,d,aid)){a+=v;b++;J.add(d)}}
-per[c.id]=b?a/b:null;s+=a;k+=b});
-return{per,moy:k?s/k:null,jours:J.size}}
+function statsOf(st,k,aid){const m=MD(st,k),n=ndk(k),per={},cnt={abs:0,cong:0,mal:0};let s=0,q=0;const J=new Set();
+for(let d=1;d<=n;d++){const x=stOf(st,k,d,aid);if(x&&cnt[x]!==undefined)cnt[x]++}
+actOf(st).forEach(c=>{let a=0,b=0;for(let d=1;d<=n;d++){if(stOf(st,k,d,aid))continue;if(c.garde&&m.g[d]!==aid)continue;
+const v=((m.sc[d]||{})[aid]||{})[c.id];if(v!==undefined){a+=v;b++;J.add(d)}}per[c.id]=b?a/b:null;s+=a;q+=b});
+return Object.assign({per,moy:q?s/q:null,n20:q?s/q*4:null,jours:J.size},cnt)}
 function mention(n){const m=t().ment;if(n===null)return[m[0],"#6b7682"];
 if(n>=16)return[m[1],"#1d7a3a"];if(n>=14)return[m[2],"#2f8a4a"];
 if(n>=12)return[m[3],"#0f6e78"];if(n>=10)return[m[4],"#a35d00"];return[m[5],"#b4232a"]}
 
+/* ---- raccourcis pour le service de ce téléphone ---- */
+const ymn=()=>ui.month.split("-").map(Number);
+const nd=()=>ndk(ui.month);
+const wdOf=d=>{const[y,m]=ymn();return new Date(y,m-1,d).getDay()};
+function M(){const m=S.data[ui.month]||(S.data[ui.month]={});m.sc=m.sc||{};m.ob=m.ob||{};m.g=m.g||{};m.st=m.st||{};return m}
+const act=()=>actOf(S);
+const appl=(c,d,a)=>!c.garde||M().g[d]===a;
+const get=(d,a,c)=>((M().sc[d]||{})[a]||{})[c];
+const stx=(d,a)=>stOf(S,ui.month,d,a);
+const moyJour=(d,a)=>dayAvgOf(S,ui.month,d,a);
+const stats=a=>statsOf(S,ui.month,a);
+function setv(d,a,c,v){const m=M();m.sc[d]=m.sc[d]||{};m.sc[d][a]=m.sc[d][a]||{};
+if(v===undefined)delete m.sc[d][a][c];else m.sc[d][a][c]=v;save();render()}
+function setSt(d,a,v){const m=M();m.st[d]=m.st[d]||{};if(v)m.st[d][a]=v;else delete m.st[d][a];save();render()}
+function all5(d,a){if(stx(d,a))return;const m=M();m.sc[d]=m.sc[d]||{};m.sc[d][a]=m.sc[d][a]||{};act().forEach(c=>{if(appl(c,d,a))m.sc[d][a][c.id]=5})}
+
 function mbar(){const[y,m]=ymn();const ar=S.lang=="ar";
 return`<div class="mbar"><button data-act="${ar?"nm":"pm"}">‹</button><b>${t().months[m-1]} ${y}</b><button data-act="${ar?"pm":"nm"}">›</button></div>`}
 function langBtn(){return`<button class="lang" data-act="lang">${S.lang=="ar"?"Français":"العربية"}</button>`}
+function foot(){return`<div class="foot">© ${S.lang=="ar"?"تصميم وتطوير : <b>ديدي العيساوي</b>":"Conception et développement : <b>DIDI ISSAWI</b>"}</div>`}
+function langPick(){return`<div class="two"><button class="btn ghost ${S.lang=="ar"?"sel":""}" data-act="setar">العربية</button><button class="btn ghost ${S.lang=="fr"?"sel":""}" data-act="setfr">Français</button></div>`}
+const agSub=a=>[a.role,a.mat].filter(Boolean).map(esc).join(" · ");
+
+/* ---- écrans ---- */
+function lockView(){const T=t();let d="";for(let i=0;i<4;i++)d+=`<i class="${i<ui.pin.length?"f":""}"></i>`;
+return`<div class="lock"><div style="font-size:13px;opacity:.85">${T.center}</div><h2>${T.lockT}</h2><div class="dots">${d}</div><div class="err">${ui.pinErr?T.lockBad:""}</div>
+<div class="kp">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-kp="${n}">${n}</button>`).join("")}<span></span><button data-kp="0">0</button><button data-kp="x">⌫</button></div></div>`}
 
 function setupView(){const T=t();return`<header>${langBtn()}<h1>${T.title}</h1><div class="sub">${T.setupSub}</div></header><main><div class="setting">
-<h3>${T.lang}</h3><div class="two"><button class="btn ghost ${S.lang=="ar"?"sel":""}" data-act="setar">العربية</button><button class="btn ghost ${S.lang=="fr"?"sel":""}" data-act="setfr">Français</button></div>
+<h3>${T.lang}</h3>${langPick()}
 <h3>${T.yourSvc}</h3>
 <div style="font-weight:700;padding:6px 2px">${T.center}</div>
 <input class="in" id="ss" placeholder="${T.svcPh}">
 <input class="in" id="sm" placeholder="${T.mgrPh}">
-<button class="btn" data-act="start" style="margin-top:10px;width:100%">${T.start}</button>
-<div class="hint">${T.setupHint}</div></div></main>`}
+<button class="btn full" data-act="start" style="margin-top:10px">${T.start}</button>
+<div class="hint">${T.setupHint}</div></div>
+<button class="btn ghost full" data-act="dir">${T.dirOpen}</button></main>${foot()}`}
 
 function vSaisie(){const T=t();
 if(!S.agents.length)return`<div class="notice">${T.addFirst}</div>`;
+let h="";
+if(Date.now()-(S.lastBk||S.created)>30*DAY)h+=`<div class="notice">${T.bkRem}<br><button class="btn sm" data-act="backup">${T.bkNow}</button></div>`;
 const n=nd();if(ui.day>n)ui.day=n;const d=ui.day;
-let h=mbar()+`<div class="days" id="days">`;
-for(let i=1;i<=n;i++){const w=wdOf(i);const done=S.agents.filter(a=>moyJour(i,a.id)!==null).length;
+h+=mbar()+`<div class="days" id="days">`;
+for(let i=1;i<=n;i++){const w=wdOf(i);const done=S.agents.filter(a=>moyJour(i,a.id)!==null||stx(i,a.id)).length;
 h+=`<button class="day ${w%6==0?"we":""} ${i==d?"on":""}" data-day="${i}"><small>${T.wd[w]}</small>${i}<span class="dot ${done?(done>=S.agents.length?"full":"part"):""}"></span></button>`}
 h+=`</div>`;
 const g=M().g[d]||"";
 h+=`<div class="dayhead"><h2>${T.wd[wdOf(d)]} ${d}</h2><label class="info">${T.onDuty} <select data-gsel><option value="">${T.nobody}</option>${S.agents.map(a=>`<option value="${a.id}" ${g==a.id?"selected":""}>${esc(a.name)}</option>`).join("")}</select></label></div>`;
+h+=`<button class="btn ghost full" data-act="d5" style="margin-bottom:12px">${T.day5}</button>`;
 S.agents.forEach(a=>{
-const mj=moyJour(d,a.id);
-h+=`<div class="agent"><div class="ahead"><span class="nm">${esc(a.name)}</span>${g==a.id?`<span class="badge">${T.badge}</span>`:""}<span class="avg">${mj===null?"":f1(mj)+"/5"}</span></div>`;
-act().forEach(c=>{
+const x=stx(d,a.id),mj=moyJour(d,a.id),sub=agSub(a);
+h+=`<div class="agent ${x?"off":""}"><div class="ahead"><span class="nm">${esc(a.name)}${sub?`<span class="small">${sub}</span>`:""}</span>${g==a.id?`<span class="badge">${T.badge}</span>`:""}<span class="avg">${mj===null?"":f1(mj)+"/5"}</span></div>`;
+h+=`<div class="stbar">${["","abs","cong","mal"].map((v,i)=>`<button class="chip ${x===v?"on":""} ${v?"x":""}" data-st="${v}" data-a="${a.id}">${T.stLb[i]}</button>`).join("")}</div>`;
+if(!x)act().forEach(c=>{
 if(!appl(c,d,a.id)){h+=`<div class="crit na"><span class="lb">${esc(clb(c))}</span><span class="na-txt">${T.noGarde}</span></div>`;return}
 const v=get(d,a.id,c.id);
 h+=`<div class="crit"><span class="lb">${esc(clb(c))}</span><span class="pts">`+[0,1,2,3,4,5].map(p=>`<button class="${v===p?"on":""}" data-a="${a.id}" data-c="${c.id}" data-p="${p}">${p}</button>`).join("")+`</span></div>`});
 const o=((M().ob[d]||{})[a.id])||"";
-h+=`<div class="obs"><input placeholder="${T.obs}" data-obs="${a.id}" value="${esc(o)}"></div></div>`});
+h+=`<div class="obs"><input placeholder="${T.obs}" data-obs="${a.id}" value="${esc(o)}">${x?"":`<button class="btn ghost sm" data-act="a5" data-id="${a.id}">${T.all5}</button>`}</div></div>`});
 return h}
 
 function vTableau(){const T=t();
@@ -211,92 +304,196 @@ const n=nd();let h=mbar()+`<div class="tablewrap"><table class="grid"><tr><th cl
 for(let d=1;d<=n;d++)h+=`<th class="${wdOf(d)%6==0?"we":""}">${T.wd1[wdOf(d)]}<br>${d}</th>`;
 h+=`<th>${T.avg}</th><th>/20</th></tr>`;
 S.agents.forEach(a=>{const s=stats(a.id);h+=`<tr><td class="nm">${esc(a.name)}</td>`;
-for(let d=1;d<=n;d++){const m=moyJour(d,a.id);
-h+=`<td style="${m===null?"":"background:hsl("+(m/5*120)+",55%,90%)"}">${m===null?(M().g[d]==a.id?T.G:""):f1(m)}</td>`}
-h+=`<td class="tot">${f1(s.moy)}</td><td class="tot">${s.moy===null?"—":f1(s.moy*4)}</td></tr>`});
+for(let d=1;d<=n;d++){const x=stx(d,a.id);
+if(x){h+=`<td class="xs">${T.L[x]}</td>`;continue}
+const m=moyJour(d,a.id);
+h+=`<td style="${m===null?"":"background:hsl("+(m/5*120)+",55%,90%)"}">${m===null?(M().g[d]==a.id?T.L.g:""):f1(m)}</td>`}
+h+=`<td class="tot">${f1(s.moy)}</td><td class="tot">${f1(s.n20)}</td></tr>`});
 return h+`</table></div><div class="legend">${T.legT}</div>`}
 
+function cnts(s){const T=t();return[[s.abs,T.ab],[s.cong,T.cg],[s.mal,T.ml]].filter(x=>x[0]).map(x=>`${x[1]} ${x[0]}`).join(" · ")}
 function vClass(){const T=t();
 const L=S.agents.map(a=>({a,s:stats(a.id)})).sort((x,y)=>(y.s.moy??-1)-(x.s.moy??-1));
 if(!L.length||L.every(x=>x.s.moy===null))return mbar()+`<div class="empty">${T.noNotes}</div>`;
 let h=mbar(),r=0;
 L.forEach(({a,s})=>{if(s.moy!==null)r++;
-const n20=s.moy===null?null:s.moy*4,[mt,mc]=mention(n20);
-h+=`<div class="rank"><div class="top"><span class="pos">${s.moy===null?"–":r}</span><span class="nm">${esc(a.name)}<div class="mention" style="color:${mc}">${mt}</div></span><span class="note">${n20===null?"—":f1(n20)}<small> /20</small></span></div><div>`;
+const[mt,mc]=mention(s.n20),c=cnts(s);
+h+=`<div class="rank"><div class="top"><span class="pos">${s.moy===null?"–":r}</span><span class="nm">${esc(a.name)}<div class="mention" style="color:${mc}">${mt}</div></span><span class="note">${f1(s.n20)}<small> /20</small></span></div><div>`;
 act().forEach(c=>{const v=s.per[c.id];h+=`<div class="bar"><span class="l">${esc(clb(c))}</span><span class="t"><i style="width:${v===null?0:v/5*100}%"></i></span><span class="v">${f1(v)}</span></div>`});
-h+=`</div><div class="meta">${T.days} ${s.jours}</div></div>`});
-return h+`<div class="legend">${esc(T.legR)}</div><button class="btn noprint" data-act="print" style="width:100%">${T.print}</button>`}
+h+=`</div><div class="meta">${T.days} ${s.jours}${c?" · "+c:""}</div></div>`});
+return h+`<div class="legend">${esc(T.legR)}</div>`}
+
+function repHead(title,line){const T=t();return`<div class="rhead"><b>${T.center}</b><br>${T.svc} : ${esc(S.service)}<h2>${title}</h2>${line}${S.manager?`<br>${T.respo} : ${esc(S.manager)}`:""}</div>`}
+function sigs(){const T=t();return`<div style="margin-top:18px;font-size:13px">${T.doneAt} ${new Date().toLocaleDateString("fr-FR")}</div>
+<div class="sig"><div>${T.sigC}${S.manager?`<small>${esc(S.manager)}</small>`:""}</div><div>${T.sigD}</div></div>`}
+function vRapport(){const T=t();
+let h=`<div class="toggle"><button class="${ui.rep=="m"?"on":""}" data-act="rm">${T.mon}</button><button class="${ui.rep=="a"?"on":""}" data-act="ra">${T.ann}</button></div>`+mbar();
+if(!S.agents.length)return h+`<div class="empty">${T.noAgent}</div>`;
+const[y,m]=ymn();
+if(ui.rep=="m"){
+const L=S.agents.map(a=>({a,s:stats(a.id)})).sort((x,y)=>(y.s.moy??-1)-(x.s.moy??-1));
+let r=0;
+h+=`<div class="report">`+repHead(T.repTitle,`${T.months[m-1]} ${y}`);
+h+=`<div class="tablewrap"><table class="rep"><tr><th>${T.rk}</th><th>${T.agent}</th><th>${T.jn}</th><th>${T.ab}</th><th>${T.cg}</th><th>${T.ml}</th><th>/20</th><th>${T.mt}</th></tr>`;
+L.forEach(({a,s})=>{if(s.moy!==null)r++;const[mt]=mention(s.n20),sub=agSub(a);
+h+=`<tr><td>${s.moy===null?"–":r}</td><td class="n"><b>${esc(a.name)}</b>${sub?`<span class="small">${sub}</span>`:""}</td><td>${s.jours}</td><td>${s.abs}</td><td>${s.cong}</td><td>${s.mal}</td><td><b>${f1(s.n20)}</b></td><td>${mt}</td></tr>`});
+h+=`</table></div><h3 style="font-size:14px;margin:16px 0 4px">${T.obsT}</h3>`;
+const ob=M().ob;let any=0;
+S.agents.forEach(a=>{const items=Object.keys(ob).map(Number).sort((p,q)=>p-q).filter(d=>ob[d]&&ob[d][a.id]).map(d=>`<li>${pad(d)}/${pad(m)} : ${esc(ob[d][a.id])}</li>`);
+if(items.length){any=1;h+=`<div style="font-size:13px;font-weight:700;margin-top:6px">${esc(a.name)}</div><ul class="obsl">${items.join("")}</ul>`}});
+if(!any)h+=`<div class="hint">${T.noObs}</div>`;
+h+=`<div class="legend">${esc(T.legR)}</div>`+sigs()+`</div>`;
+}else{
+h+=`<div class="report">`+repHead(T.annTitle,`${T.year} ${y}`);
+h+=`<div class="tablewrap"><table class="rep"><tr><th>${T.agent}</th>${T.months.map((x,i)=>`<th>${i+1}</th>`).join("")}<th>${T.yr}</th><th>${T.mt}</th></tr>`;
+const rows=S.agents.map(a=>{const v=T.months.map((x,i)=>statsOf(S,y+"-"+pad(i+1),a.id).n20);const ok=v.filter(z=>z!==null);
+return{a,v,yr:ok.length?ok.reduce((p,q)=>p+q,0)/ok.length:null}}).sort((p,q)=>(q.yr??-1)-(p.yr??-1));
+rows.forEach(({a,v,yr})=>{h+=`<tr><td class="n"><b>${esc(a.name)}</b></td>${v.map(z=>`<td>${z===null?"":f1(z)}</td>`).join("")}<td><b>${f1(yr)}</b></td><td>${mention(yr)[0]}</td></tr>`});
+h+=`</table></div><div class="legend">${esc(T.legR)}</div>`+sigs()+`</div>`}
+return h+`<button class="btn full noprint" data-act="print" style="margin-top:12px">${T.printRep}</button>`}
 
 function vReg(){const T=t();
-let h=`<div class="setting"><h3>${T.lang}</h3><div class="two"><button class="btn ghost ${S.lang=="ar"?"sel":""}" data-act="setar">العربية</button><button class="btn ghost ${S.lang=="fr"?"sel":""}" data-act="setfr">Français</button></div></div>`;
+let h=`<div class="setting"><h3>${T.lang}</h3>${langPick()}</div>`;
 h+=`<div class="setting"><h3>${T.svc}</h3>
 <input class="in" data-f="service" placeholder="${T.svcPh}" value="${esc(S.service)}">
 <input class="in" data-f="manager" placeholder="${T.mgrPh}" value="${esc(S.manager)}"></div>`;
 h+=`<div class="setting"><h3>${T.agents} (${S.agents.length})</h3>`;
-S.agents.forEach(a=>{h+=`<div class="row"><span>${esc(a.name)}</span><button class="btn del" data-act="delag" data-id="${a.id}">${T.del}</button></div>`});
-h+=`<div class="add"><input class="in" id="newag" placeholder="${T.agPh}"><button class="btn" data-act="addag">${T.add}</button></div></div>`;
+S.agents.forEach(a=>{h+=`<div class="agc"><div class="agrow"><input class="in" style="font-weight:700" data-ag="${a.id}" data-k="name" value="${esc(a.name)}"><button class="ar" data-act="up" data-id="${a.id}">↑</button><button class="ar" data-act="dn" data-id="${a.id}">↓</button><button class="ar" style="color:var(--red)" data-act="delag" data-id="${a.id}">✕</button></div>
+<div class="agrow"><input class="in" data-ag="${a.id}" data-k="role" placeholder="${T.rolePh}" value="${esc(a.role)}"><input class="in" data-ag="${a.id}" data-k="mat" placeholder="${T.matPh}" value="${esc(a.mat)}"></div>
+<label class="chk"><input type="checkbox" data-agg="${a.id}" ${a.ng?"":"checked"}> ${T.inGarde}</label></div>`});
+h+=`<div class="agc"><input class="in" id="newag" placeholder="${T.agPh}"><div class="agrow"><input class="in" id="newrole" placeholder="${T.rolePh}"><input class="in" id="newmat" placeholder="${T.matPh}"></div><button class="btn full" data-act="addag">${T.add}</button></div></div>`;
+const gl=S.agents.filter(a=>!a.ng);
+h+=`<div class="setting"><h3>${T.gT}</h3><div class="hint">${T.gH}</div>${mbar()}
+<div class="row"><span>${T.gStart}</span><select id="gs">${gl.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join("")}</select></div>
+<button class="btn ghost full" data-act="gen">${T.gGo}</button></div>`;
 h+=`<div class="setting"><h3>${T.critT}</h3><div class="hint">${T.critH}</div>`;
-S.crit.forEach(c=>{h+=`<div class="row"><input type="checkbox" data-crit="${c.id}" ${c.on?"checked":""}><span>${esc(clb(c))}</span>${CL.fr[c.id]?"":`<button class="btn del" data-act="delcrit" data-id="${c.id}">×</button>`}</div>`});
+S.crit.forEach(c=>{h+=`<div class="row"><input type="checkbox" data-crit="${c.id}" ${c.on?"checked":""}><span>${esc(clb(c))}</span>${CL.fr[c.id]?"":`<button class="btn del" data-act="delcrit" data-id="${c.id}">✕</button>`}</div>`});
 h+=`<div class="add"><input class="in" id="newcr" placeholder="${T.critPh}"><button class="btn" data-act="addcrit">${T.add}</button></div></div>`;
+h+=`<div class="setting"><h3>${T.pinT} — <span style="color:${S.pin?"var(--ok)":"var(--mute)"}">${S.pin?T.pinOn:T.pinOff}</span></h3><div class="hint">${T.pinH}</div>
+<div class="two"><input class="in" id="p1" type="password" inputmode="numeric" maxlength="4" placeholder="${T.pinPh}"><input class="in" id="p2" type="password" inputmode="numeric" maxlength="4" placeholder="${T.pinPh2}"></div>
+<div class="two"><button class="btn" data-act="pinset">${T.pinSet}</button>${S.pin?`<button class="btn del" data-act="pindel">${T.pinDel}</button>`:""}</div></div>`;
 h+=`<div class="setting"><h3>${T.bkT}</h3><div class="hint">${T.bkH}</div>
-<button class="btn ghost" data-act="backup" style="width:100%;margin-bottom:8px">${T.bk}</button>
-<button class="btn ghost" data-act="restore" style="width:100%">${T.rs}</button>
+<button class="btn ghost full" data-act="backup">${T.bk}</button>
+<button class="btn ghost full" data-act="restore">${T.rs}</button>
 <input type="file" id="rf" accept=".json,application/json" style="display:none"></div>`;
+h+=`<button class="btn ghost full" data-act="dir" style="margin-bottom:12px">${T.dirOpen}</button>`;
 h+=`<div class="setting"><h3>${T.scT}</h3><div class="hint">${T.sc}</div></div>`;
+h+=`<div class="setting"><h3>${T.rzT}</h3><div class="hint">${T.rzH}</div><button class="btn del full" data-act="reset" style="padding:11px">${T.rz}</button></div>`;
 return h}
 
+function dirView(){const T=t();const[y,m]=ymn(),k=ui.month;
+let h=`<header>${langBtn()}<div class="org"><b>${T.center}</b></div><h1>${T.dirT}</h1><div class="sub">${T.months[m-1]} ${y}</div></header><main>`;
+h+=`<div class="noprint"><button class="btn ghost" data-act="back" style="margin-bottom:10px">${T.back}</button><div class="hint">${T.dirH}</div>
+<button class="btn full" data-act="imp">${T.imp}</button><input type="file" id="df" accept=".json,application/json" multiple style="display:none">`;
+DR.files.forEach((f,i)=>{h+=`<div class="row"><span>${esc(f.service)}${f.manager?` <span class="small">${esc(f.manager)}</span>`:""}</span><button class="btn del" data-act="rmf" data-i="${i}">✕</button></div>`});
+h+=`</div>`;
+if(!DR.files.length)return h+`<div class="empty">${T.noFiles}</div></main>${foot()}`;
+h+=mbar();
+const svc=DR.files.map(f=>{const ag=(f.agents||[]).map(a=>({a,s:statsOf(f,k,a.id),svc:f.service})).filter(x=>x.s.moy!==null);
+const avg=ag.length?ag.reduce((p,x)=>p+x.s.n20,0)/ag.length:null;
+const best=ag.slice().sort((p,q)=>q.s.n20-p.s.n20)[0];return{f,ag,avg,best}}).sort((p,q)=>(q.avg??-1)-(p.avg??-1));
+h+=`<div class="report"><div class="rhead"><b>${T.center}</b><h2>${T.dirRep}</h2>${T.months[m-1]} ${y}</div><h3 style="font-size:14px">${T.bySvc}</h3>`;
+let r=0;
+svc.forEach(({f,ag,avg,best})=>{if(avg!==null)r++;const[mt,mc]=mention(avg);
+h+=`<div class="svcc"><div class="top"><span class="pos">${avg===null?"–":r}</span><span class="nm">${esc(f.service)}<span class="small">${ag.length} ${T.nbAg}${best?` · ${T.best} ${esc(best.a.name)} (${f1(best.s.n20)})`:""}</span><div class="mention" style="color:${mc}">${mt}</div></span><span class="note">${f1(avg)}<small> /20</small></span></div></div>`});
+const all=[].concat(...svc.map(x=>x.ag)).sort((p,q)=>q.s.n20-p.s.n20);
+h+=`<h3 style="font-size:14px;margin-top:16px">${T.allRank}</h3>`;
+if(all.length){h+=`<div class="tablewrap"><table class="rep"><tr><th>${T.rk}</th><th>${T.agent}</th><th>${T.svc}</th><th>/20</th><th>${T.mt}</th></tr>`;
+all.forEach((x,i)=>{h+=`<tr><td>${i+1}</td><td class="n"><b>${esc(x.a.name)}</b>${agSub(x.a)?`<span class="small">${agSub(x.a)}</span>`:""}</td><td>${esc(x.svc)}</td><td><b>${f1(x.s.n20)}</b></td><td>${mention(x.s.n20)[0]}</td></tr>`});
+h+=`</table></div>`}else h+=`<div class="hint">${T.noNotes}</div>`;
+h+=`<div style="margin-top:18px;font-size:13px">${T.doneAt} ${new Date().toLocaleDateString("fr-FR")}</div><div class="sig"><div></div><div>${T.sigD}</div></div></div>`;
+return h+`<button class="btn full noprint" data-act="print" style="margin-top:12px">${T.printRep}</button></main>${foot()}`}
+
 function render(){
-applyDir();
-if(!S.setup){$("#app").innerHTML=setupView();return}
+applyDir();const app=$("#app");
+if(S.setup&&S.pin&&ui.locked){app.innerHTML=lockView();return}
+if(ui.view=="dir"){app.innerHTML=dirView();return}
+if(!S.setup){app.innerHTML=setupView();return}
 const T=t(),y0=scrollY,ds=$("#days"),sl=ds?ds.scrollLeft:null;
 const[y,m]=ymn();
-const keys=["saisie","tableau","classement","reglages"];
-const body=ui.tab=="saisie"?vSaisie():ui.tab=="tableau"?vTableau():ui.tab=="classement"?vClass():vReg();
-$("#app").innerHTML=`<header>${langBtn()}<div class="org"><b>${T.center}</b><br>${T.svc} : ${esc(S.service)}${S.manager?" · "+esc(S.manager):""}</div><h1>${T.title}</h1><div class="sub">${T.months[m-1]} ${y} · ${T.sub}</div></header><nav>${keys.map((k,i)=>`<button data-tab="${k}" class="${ui.tab==k?"on":""}">${T.tabs[i]}</button>`).join("")}</nav><main>${body}</main>`;
+const keys=["saisie","tableau","classement","rapport","reglages"];
+const V={saisie:vSaisie,tableau:vTableau,classement:vClass,rapport:vRapport,reglages:vReg};
+app.innerHTML=`<header>${langBtn()}<div class="org"><b>${T.center}</b><br>${T.svc} : ${esc(S.service)}${S.manager?" · "+esc(S.manager):""}</div><h1>${T.title}</h1><div class="sub">${T.months[m-1]} ${y} · ${T.sub}</div></header><nav>${keys.map((k,i)=>`<button data-tab="${k}" class="${ui.tab==k?"on":""}">${T.tabs[i]}</button>`).join("")}</nav><main>${(V[ui.tab]||vSaisie)()}</main>${foot()}`;
 const nd2=$("#days");
 if(nd2){if(sl!==null)nd2.scrollLeft=sl;else{const on=nd2.querySelector(".on");if(on)on.scrollIntoView({inline:"center",block:"nearest"})}}
 scrollTo(0,y0)}
 
+/* ---- actions ---- */
 function shiftMonth(k){const[y,m]=ymn();const dt=new Date(y,m-1+k,1);ui.month=dt.getFullYear()+"-"+pad(dt.getMonth()+1);ui.day=1;render()}
+function slug(s){return String(s||"service").trim().replace(/[^\p{L}\p{N}-]+/gu,"-").slice(0,40)}
 function backup(){const b=new Blob([JSON.stringify(S)],{type:"application/json"});const a=document.createElement("a");
-a.href=URL.createObjectURL(b);a.download="sauvegarde-evaluation-"+new Date().toISOString().slice(0,10)+".json";
-document.body.appendChild(a);a.click();a.remove()}
+a.href=URL.createObjectURL(b);a.download="evaluation-"+slug(S.service)+"-"+new Date().toISOString().slice(0,10)+".json";
+document.body.appendChild(a);a.click();a.remove();S.lastBk=Date.now();save();setTimeout(render,300)}
 function setLang(l){
-if(!S.setup){const sv=$("#ss"),sm=$("#sm");ui.draft={s:sv?sv.value:"",m:sm?sm.value:""}}
-S.lang=l;save();render();
-if(!S.setup&&ui.draft){$("#ss").value=ui.draft.s;$("#sm").value=ui.draft.m}}
+if(!S.setup&&ui.view!="dir"){const sv=$("#ss"),sm=$("#sm");ui.draft={s:sv?sv.value:"",m:sm?sm.value:""}}
+S.lang=l;if(S.setup)save();else try{localStorage.setItem("evalpro-lang",l)}catch(e){}
+render();
+if(!S.setup&&ui.draft&&$("#ss")){$("#ss").value=ui.draft.s;$("#sm").value=ui.draft.m}}
+try{if(!S.setup){const l=localStorage.getItem("evalpro-lang");if(l)S.lang=l}}catch(e){}
+function readFiles(files,cb){let n=files.length,out=[];if(!n)return;
+[...files].forEach(f=>{const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(o&&o.agents&&o.crit)out.push(o)}catch(e){}if(--n==0)cb(out)};r.onerror=()=>{if(--n==0)cb(out)};r.readAsText(f)})}
+function move(id,k){const i=S.agents.findIndex(a=>a.id==id),j=i+k;if(i<0||j<0||j>=S.agents.length)return;
+const a=S.agents;[a[i],a[j]]=[a[j],a[i]];save();render()}
 
 document.addEventListener("click",e=>{
-const b=e.target.closest("button");if(!b)return;const D=b.dataset;
+const b=e.target.closest("button");if(!b)return;const D=b.dataset,T=t();
+if(D.kp!==undefined){if(D.kp=="x")ui.pin=ui.pin.slice(0,-1);else if(ui.pin.length<4)ui.pin+=D.kp;ui.pinErr=0;
+if(ui.pin.length==4){if(ui.pin===S.pin){ui.locked=false;ui.pin=""}else{ui.pin="";ui.pinErr=1}}render();return}
 if(D.tab){ui.tab=D.tab;render();scrollTo(0,0);return}
 if(D.day){ui.day=+D.day;render();scrollTo(0,0);return}
 if(D.p!==undefined){const p=+D.p,cur=get(ui.day,D.a,D.c);setv(ui.day,D.a,D.c,cur===p?undefined:p);return}
+if(D.st!==undefined){setSt(ui.day,D.a,D.st);return}
 switch(D.act){
 case"lang":setLang(S.lang=="ar"?"fr":"ar");break;
 case"setar":setLang("ar");break;
 case"setfr":setLang("fr");break;
-case"start":{const sv=$("#ss").value.trim();if(!sv){alert(t().needSvc);return}
-S.service=sv;S.manager=$("#sm").value.trim();S.setup=1;ui.tab="reglages";save();render();break}
+case"start":{const sv=$("#ss").value.trim();if(!sv){alert(T.needSvc);return}
+S.service=sv;S.manager=$("#sm").value.trim();S.setup=1;S.created=Date.now();ui.tab="reglages";save();render();break}
 case"pm":shiftMonth(-1);break;
 case"nm":shiftMonth(1);break;
-case"addag":{const v=$("#newag").value.trim();if(!v)return;S.agents.push({id:"a"+Date.now(),name:v});save();render();break}
-case"delag":if(confirm(t().cDelAg)){S.agents=S.agents.filter(a=>a.id!=D.id);save();render()}break;
+case"a5":all5(ui.day,D.id);save();render();break;
+case"d5":S.agents.forEach(a=>all5(ui.day,a.id));save();render();break;
+case"rm":ui.rep="m";render();break;
+case"ra":ui.rep="a";render();break;
+case"addag":{const v=$("#newag").value.trim();if(!v)return;S.agents.push({id:"a"+Date.now(),name:v,role:$("#newrole").value.trim(),mat:$("#newmat").value.trim()});save();render();break}
+case"delag":if(confirm(T.cDelAg)){S.agents=S.agents.filter(a=>a.id!=D.id);save();render()}break;
+case"up":move(D.id,-1);break;
+case"dn":move(D.id,1);break;
+case"gen":{const L=S.agents.filter(a=>!a.ng);if(!L.length){alert(T.gNone);return}
+const m=M();if(Object.keys(m.g).length&&!confirm(T.gConf))return;
+const si=Math.max(0,L.findIndex(a=>a.id==$("#gs").value));m.g={};for(let d=1;d<=nd();d++)m.g[d]=L[(si+d-1)%L.length].id;
+save();alert(T.gDone);render();break}
 case"addcrit":{const v=$("#newcr").value.trim();if(!v)return;S.crit.push({id:"c"+Date.now(),lb:v,on:1});save();render();break}
-case"delcrit":if(confirm(t().cDelCr)){S.crit=S.crit.filter(c=>c.id!=D.id);save();render()}break;
+case"delcrit":if(confirm(T.cDelCr)){S.crit=S.crit.filter(c=>c.id!=D.id);save();render()}break;
+case"pinset":{const a=$("#p1").value,c=$("#p2").value;if(!/^\d{4}$/.test(a)||a!==c){alert(T.pinBad);return}S.pin=a;save();alert(T.pinOk);render();break}
+case"pindel":S.pin="";save();render();break;
 case"backup":backup();break;
 case"restore":$("#rf").click();break;
-case"print":window.print();break}
+case"print":window.print();break;
+case"dir":ui.view="dir";render();scrollTo(0,0);break;
+case"back":ui.view="app";if(S.setup)ui.tab="reglages";render();scrollTo(0,0);break;
+case"imp":$("#df").click();break;
+case"rmf":if(confirm(T.rmSvc)){DR.files.splice(+D.i,1);saveD();render()}break;
+case"reset":if(confirm(T.rz1)&&confirm(T.rz2)){const l=S.lang;try{localStorage.removeItem(KEY)}catch(x){}S=load();S.lang=l;ui.tab="saisie";ui.locked=false;render();scrollTo(0,0)}break}
 });
 document.addEventListener("change",e=>{
-const el=e.target,D=el.dataset||{};
+const el=e.target,D=el.dataset||{},T=t();
 if(D.obs!==undefined){const m=M(),d=ui.day;m.ob[d]=m.ob[d]||{};const v=el.value.trim();if(v)m.ob[d][D.obs]=v;else delete m.ob[d][D.obs];save();return}
 if(D.gsel!==undefined){const m=M();if(el.value)m.g[ui.day]=el.value;else delete m.g[ui.day];save();render();return}
 if(D.crit){const c=S.crit.find(x=>x.id==D.crit);if(c){c.on=el.checked?1:0;save()}return}
+if(D.ag){const a=S.agents.find(x=>x.id==D.ag);if(a){const v=el.value.trim();if(D.k=="name"&&!v){el.value=a.name;return}a[D.k]=v;save()}return}
+if(D.agg){const a=S.agents.find(x=>x.id==D.agg);if(a){a.ng=el.checked?0:1;save();render()}return}
 if(D.f){S[D.f]=el.value.trim();save();render();return}
-if(el.id=="rf"&&el.files[0]){const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);
-if(!o.agents||!o.crit)throw 0;if(confirm(t().cRs)){S=o;if(!S.lang)S.lang="fr";save();render()}}
-catch(x){alert(t().bad)}};r.readAsText(el.files[0])}
+if(el.id=="rf"&&el.files[0]){readFiles([el.files[0]],o=>{if(!o.length){alert(T.bad);return}
+if(confirm(T.cRs)){const l=S.lang;S=o[0];if(!S.lang)S.lang=l;S.setup=1;if(!S.created)S.created=Date.now();ui.locked=false;save();render()}});el.value="";return}
+if(el.id=="df"&&el.files.length){readFiles(el.files,o=>{if(!o.length){alert(T.bad);return}
+o.forEach(x=>{const f={service:x.service||"?",manager:x.manager||"",agents:x.agents,crit:x.crit,data:x.data||{}};
+const i=DR.files.findIndex(z=>z.service==f.service&&z.manager==f.manager);if(i>=0)DR.files[i]=f;else DR.files.push(f)});
+saveD();alert(o.length+" "+T.impOk);render()});el.value=""}
 });
+document.addEventListener("visibilitychange",()=>{
+if(document.hidden)ui.hid=Date.now();
+else if(S.setup&&S.pin&&!ui.locked&&ui.hid&&Date.now()-ui.hid>60000){ui.locked=true;ui.pin="";render()}});
 render();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
