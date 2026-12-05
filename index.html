@@ -134,12 +134,23 @@ body{background:#fff}main{padding:0;max-width:none}
 .tablewrap{overflow:visible;border:0}
 .svcc,.rank{break-inside:avoid}
 }
+.btn:disabled{opacity:.6}
+.svcc[data-open]:active{background:var(--soft)}
 </style>
 </head>
 <body>
 <div id="app"></div>
-<script>
-const KEY="evalpro-v1",DKEY="evalpro-dir";
+<script type="module">
+// Firebase project: kiffaa-chk (app: chk-web)
+const FBCFG = {
+  apiKey: "AIzaSyCnbjsCL0xIdwo7FFUEADUJno1ro87DtIw",
+  authDomain: "kiffaa-chk.firebaseapp.com",
+  projectId: "kiffaa-chk",
+  storageBucket: "kiffaa-chk.firebasestorage.app",
+  messagingSenderId: "1020028546181",
+  appId: "1:1020028546181:web:dbfb8a499f470dd0158dec",
+  measurementId: "G-08XLB0XXKJ"
+};
 const DEF=[
 {id:"perm",on:1,garde:1},{id:"eff",on:1},{id:"ponct",on:1},{id:"supp",on:1},{id:"motiv",on:1},
 {id:"assid"},{id:"qual"},{id:"hyg"},{id:"equipe"},{id:"patients"},{id:"tenue"}];
@@ -200,25 +211,41 @@ dirT:"فضاء الإدارة",dirOpen:"فضاء الإدارة (المدير)",
 months:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],
 wd:["أحد","إثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"],wd1:["ح","ن","ث","ر","خ","ج","س"]}};
 
-const $=s=>document.querySelector(s);
-const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const pad=n=>String(n).padStart(2,"0");
-const f1=x=>x===null||x===undefined?"—":(Math.round(x*10)/10).toString().replace(".",",");
-const DAY=864e5;
-
-let S=load(),DR=loadD();
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.agents){if(!s.lang)s.lang="fr";if(!s.created)s.created=Date.now();return s}}catch(e){}
-return{setup:0,lang:"ar",hospital:"مركز استطباب كيفه",service:"",manager:"",agents:[],crit:DEF.map(c=>Object.assign({},c)),data:{},created:Date.now()}}
-function loadD(){try{const d=JSON.parse(localStorage.getItem(DKEY));if(d&&d.files)return d}catch(e){}return{files:[]}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function saveD(){try{localStorage.setItem(DKEY,JSON.stringify(DR))}catch(e){alert("Stockage plein / الذاكرة ممتلئة")}}
-const t=()=>TX[S.lang]||TX.fr;
-const clb=c=>(CL[S.lang]||CL.fr)[c.id]||c.lb||c.id;
-function applyDir(){const ar=S.lang=="ar";document.documentElement.lang=ar?"ar":"fr";document.documentElement.dir=ar?"rtl":"ltr";document.title=t().title}
-
-const T0=new Date();
-let ui={view:"app",tab:"saisie",rep:"m",month:T0.getFullYear()+"-"+pad(T0.getMonth()+1),day:T0.getDate(),locked:!!(S.setup&&S.pin),pin:"",pinErr:0,hid:0};
-
+/* ---- textes ajoutés pour la version en ligne ---- */
+Object.assign(TX.fr,{
+loading:"Chargement…",loginT:"Connexion",user:"Identifiant",pass:"Mot de passe",login:"Se connecter",
+loginErr:"Identifiant ou mot de passe incorrect.",netErr:"Pas de connexion internet. La première connexion nécessite internet.",tooMany:"Trop de tentatives. Réessayez dans quelques minutes.",
+loginHint:"L'identifiant et le mot de passe vous sont remis par l'administrateur de l'application.",
+noProf:"Ce compte n'est pas encore configuré. Contactez l'administrateur de l'application.",errT:"Impossible de charger les données. Vérifiez la connexion internet puis réessayez.",retry:"Réessayer",
+logout:"Se déconnecter",cLogout:"Se déconnecter de ce téléphone ?",pendWarn:"Des modifications ne sont pas encore envoyées (pas d'internet). Si vous vous déconnectez maintenant, elles seront perdues. Continuer ?",
+conn:"Connecté :",sync0:"Synchronisé",syncP:"Envoi en attente…",offline:"Hors ligne : envoi au retour d'internet",syncErr:"Erreur d'envoi",
+migT:"Des données existent déjà sur ce téléphone. Les envoyer vers votre compte en ligne ?",
+svcs:"Services",accts:"Comptes",backSvcs:"← Tous les services",roView:"Lecture seule",refresh:"Actualiser",noSvc:"Aucun service pour l'instant.",
+dirLive:"Données en direct de tous les services. Touchez un service pour voir son détail.",
+accH:"Pour ajouter un compte : 1) Firebase › Authentication › Users › Add user : e-mail = identifiant@kiffaa.com (ex : labo@kiffaa.com) + mot de passe. 2) Copiez son UID, puis remplissez ce formulaire.",
+uidPh:"UID (copié depuis Firebase)",codePh:"Identifiant du service (ex : labo)",namePh:"Nom affiché (ex : Laboratoire)",
+roles:{service:"Surveillant de service",admin:"Direction (lecture seule)",super:"Super administrateur"},
+addAcc:"Enregistrer le compte",cDelAcc:"Retirer l'accès de ce compte ?",accOk:"Compte configuré. Identifiant de connexion :",badCode:"Identifiant invalide : lettres minuscules, chiffres et tirets uniquement (2 à 30 caractères).",badUid:"Collez l'UID du compte.",
+fullBk:"Télécharger une sauvegarde complète (tous les services)",accList:"Comptes existants",you:"vous",
+bkH2:"Vos données sont enregistrées en ligne dans votre compte. Vous pouvez aussi garder une copie de sécurité sur ce téléphone.",
+dirRep2:"Synthèse des services"});
+Object.assign(TX.ar,{
+loading:"جارٍ التحميل…",loginT:"تسجيل الدخول",user:"اسم الحساب",pass:"كلمة السر",login:"دخول",
+loginErr:"اسم الحساب أو كلمة السر غير صحيحة.",netErr:"لا يوجد اتصال بالإنترنت. أول دخول يحتاج إلى الإنترنت.",tooMany:"محاولات كثيرة. أعد المحاولة بعد دقائق.",
+loginHint:"تحصل على اسم الحساب وكلمة السر من مسؤول التطبيق.",
+noProf:"هذا الحساب غير مفعّل بعد. اتصل بمسؤول التطبيق.",errT:"تعذّر تحميل البيانات. تأكد من الاتصال بالإنترنت ثم أعد المحاولة.",retry:"إعادة المحاولة",
+logout:"تسجيل الخروج",cLogout:"تسجيل الخروج من هذا الهاتف؟",pendWarn:"توجد تعديلات لم تُرسل بعد (لا يوجد إنترنت). إذا خرجت الآن ستضيع. هل تريد المتابعة؟",
+conn:"الحساب :",sync0:"متزامن",syncP:"في انتظار الإرسال…",offline:"دون إنترنت: يُرسل عند عودة الاتصال",syncErr:"خطأ في الإرسال",
+migT:"توجد بيانات محفوظة في هذا الهاتف. هل تريد رفعها إلى حسابك على الإنترنت؟",
+svcs:"المصالح",accts:"الحسابات",backSvcs:"→ كل المصالح",roView:"للاطلاع فقط",refresh:"تحديث",noSvc:"لا توجد مصالح بعد.",
+dirLive:"بيانات مباشرة لكل المصالح. اضغط على مصلحة لرؤية تفاصيلها.",
+accH:"لإضافة حساب: 1) في Firebase ← Authentication ← Users ← Add user: البريد = اسم الحساب@kiffaa.com (مثال: labo@kiffaa.com) مع كلمة سر. 2) انسخ الـ UID ثم املأ هذه الاستمارة.",
+uidPh:"UID (منسوخ من Firebase)",codePh:"اسم حساب المصلحة (مثال: labo)",namePh:"الاسم الظاهر (مثال: المختبر)",
+roles:{service:"مراقب قسم",admin:"الإدارة (اطلاع فقط)",super:"المشرف العام"},
+addAcc:"حفظ الحساب",cDelAcc:"سحب صلاحية هذا الحساب؟",accOk:"تم إعداد الحساب. اسم الدخول:",badCode:"اسم غير صالح: حروف لاتينية صغيرة وأرقام وشرطات فقط (من 2 إلى 30).",badUid:"الصق الـ UID الخاص بالحساب.",
+fullBk:"تنزيل نسخة احتياطية كاملة (كل المصالح)",accList:"الحسابات الموجودة",you:"أنت",
+bkH2:"بياناتك محفوظة على الإنترنت في حسابك. ويمكنك أيضاً الاحتفاظ بنسخة أمان في هذا الهاتف.",
+dirRep2:"حصيلة المصالح"});
 /* ---- calculs (valables pour n'importe quel fichier) ---- */
 const ndk=k=>{const[y,m]=k.split("-").map(Number);return new Date(y,m,0).getDate()};
 const MD=(st,k)=>{const m=(st.data||{})[k]||{};return{sc:m.sc||{},ob:m.ob||{},g:m.g||{},st:m.st||{}}};
@@ -252,27 +279,9 @@ if(v===undefined)delete m.sc[d][a][c];else m.sc[d][a][c]=v;save();render()}
 function setSt(d,a,v){const m=M();m.st[d]=m.st[d]||{};if(v)m.st[d][a]=v;else delete m.st[d][a];save();render()}
 function all5(d,a){if(stx(d,a))return;const m=M();m.sc[d]=m.sc[d]||{};m.sc[d][a]=m.sc[d][a]||{};act().forEach(c=>{if(appl(c,d,a))m.sc[d][a][c.id]=5})}
 
-function mbar(){const[y,m]=ymn();const ar=S.lang=="ar";
-return`<div class="mbar"><button data-act="${ar?"nm":"pm"}">‹</button><b>${t().months[m-1]} ${y}</b><button data-act="${ar?"pm":"nm"}">›</button></div>`}
-function langBtn(){return`<button class="lang" data-act="lang">${S.lang=="ar"?"Français":"العربية"}</button>`}
-function foot(){return`<div class="foot">© ${S.lang=="ar"?"تصميم وتطوير : <b>ديدي العيساوي</b>":"Conception et développement : <b>DIDI ISSAWI</b>"}</div>`}
-function langPick(){return`<div class="two"><button class="btn ghost ${S.lang=="ar"?"sel":""}" data-act="setar">العربية</button><button class="btn ghost ${S.lang=="fr"?"sel":""}" data-act="setfr">Français</button></div>`}
-const agSub=a=>[a.role,a.mat].filter(Boolean).map(esc).join(" · ");
-
-/* ---- écrans ---- */
 function lockView(){const T=t();let d="";for(let i=0;i<4;i++)d+=`<i class="${i<ui.pin.length?"f":""}"></i>`;
 return`<div class="lock"><div style="font-size:13px;opacity:.85">${T.center}</div><h2>${T.lockT}</h2><div class="dots">${d}</div><div class="err">${ui.pinErr?T.lockBad:""}</div>
 <div class="kp">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-kp="${n}">${n}</button>`).join("")}<span></span><button data-kp="0">0</button><button data-kp="x">⌫</button></div></div>`}
-
-function setupView(){const T=t();return`<header>${langBtn()}<h1>${T.title}</h1><div class="sub">${T.setupSub}</div></header><main><div class="setting">
-<h3>${T.lang}</h3>${langPick()}
-<h3>${T.yourSvc}</h3>
-<div style="font-weight:700;padding:6px 2px">${T.center}</div>
-<input class="in" id="ss" placeholder="${T.svcPh}">
-<input class="in" id="sm" placeholder="${T.mgrPh}">
-<button class="btn full" data-act="start" style="margin-top:10px">${T.start}</button>
-<div class="hint">${T.setupHint}</div></div>
-<button class="btn ghost full" data-act="dir">${T.dirOpen}</button></main>${foot()}`}
 
 function vSaisie(){const T=t();
 if(!S.agents.length)return`<div class="notice">${T.addFirst}</div>`;
@@ -352,6 +361,154 @@ rows.forEach(({a,v,yr})=>{h+=`<tr><td class="n"><b>${esc(a.name)}</b></td>${v.ma
 h+=`</table></div><div class="legend">${esc(T.legR)}</div>`+sigs()+`</div>`}
 return h+`<button class="btn full noprint" data-act="print" style="margin-top:12px">${T.printRep}</button>`}
 
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const f1=x=>x===null||x===undefined?"—":(Math.round(x*10)/10).toString().replace(".",",");
+const DAY=864e5;
+const clean=o=>JSON.parse(JSON.stringify(o));
+function stab(o){return JSON.stringify(o,(k,v)=>v&&typeof v=="object"&&!Array.isArray(v)?Object.keys(v).sort().reduce((r,x)=>(r[x]=v[x],r),{}):v)}
+const isEmptyM=m=>!m||["sc","ob","g","st"].every(k=>!m[k]||!Object.keys(m[k]).length);
+
+/* ---- état local ---- */
+const KEY="evalpro-v1",LKEY="evalpro-lang";
+let LANG="ar";
+let S=loadLocal();
+try{LANG=localStorage.getItem(LKEY)||S.lang||"ar"}catch(e){}
+function emptyS(){return{setup:1,hospital:"مركز استطباب كيفه",service:"",manager:"",agents:[],crit:DEF.map(c=>Object.assign({},c)),data:{},created:Date.now()}}
+function loadLocal(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.agents){if(!s.created)s.created=Date.now();if(!s.data)s.data={};return s}}catch(e){}return emptyS()}
+function saveLocal(){if(!PROF||PROF.role!="service")return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){if(!PROF||PROF.role!="service")return;saveLocal();schedule()}
+const t=()=>TX[LANG]||TX.fr;
+const clb=c=>(CL[LANG]||CL.fr)[c.id]||c.lb||c.id;
+function applyDir(){const ar=LANG=="ar";document.documentElement.lang=ar?"ar":"fr";document.documentElement.dir=ar?"rtl":"ltr";document.title=t().title}
+
+const T0=new Date();
+let ui={tab:"saisie",rep:"m",month:T0.getFullYear()+"-"+pad(T0.getMonth()+1),day:T0.getDate(),locked:false,pin:"",pinErr:0,hid:0,lerr:"",busy:0,adm:null,dir:null,acc:null};
+
+/* ---- Firebase ---- */
+const G="https://www.gstatic.com/firebasejs/10.12.2/";
+let A,U,F,auth,db,USER=null,PROF=null,BOOT="loading",UNS=[],LAST={set:"",m:{}},FT=null,PEND=0,SERR="";
+async function boot(){
+render();
+try{[A,U,F]=await Promise.all([import(G+"firebase-app.js"),import(G+"firebase-auth.js"),import(G+"firebase-firestore.js")])}
+catch(e){console.error(e);BOOT="neterr";render();return}
+const app=A.initializeApp(FBCFG);auth=U.getAuth(app);
+try{db=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})})}catch(e){db=F.getFirestore(app)}
+U.onAuthStateChanged(auth,u=>{USER=u;unsub();if(!u){PROF=null;BOOT="login";ui.busy=0;render();return}BOOT="loading";render();loadProfile()})}
+
+async function loadProfile(){
+try{const p=await F.getDoc(F.doc(db,"users",USER.uid));
+if(!p.exists()){BOOT="noprof";render();return}
+PROF=p.data();
+if(PROF.role=="service"){if(!PROF.svc){BOOT="noprof";render();return}await loadService();ui.tab="saisie";ui.locked=!!S.pin}
+else if(PROF.role=="admin"||PROF.role=="super"){S=emptyS();ui.tab="services";ui.adm=null;ui.dir=null;ui.acc=null}
+else{BOOT="noprof";render();return}
+BOOT="ready";render()}
+catch(e){console.error(e);
+if(S.uid&&S.uid===USER.uid&&S.svcId){PROF={role:"service",svc:S.svcId};LAST={set:stab(setOf()),m:{}};Object.keys(S.data).forEach(k=>LAST.m[k]=stab(S.data[k]));subscribe();ui.locked=!!S.pin;BOOT="ready";render();return}
+BOOT="err";render()}}
+
+const setOf=()=>({name:S.service||"",manager:S.manager||"",agents:S.agents||[],crit:S.crit||[]});
+async function loadService(){
+S=loadLocal();const svc=PROF.svc,sref=F.doc(db,"services",svc);let sd=null;const months=[];
+const a=await F.getDoc(sref);sd=a.exists()?a.data():null;
+const q=await F.getDocs(F.collection(sref,"months"));q.forEach(d=>months.push([d.id,d.data()]));
+const cloudEmpty=!(sd&&sd.agents&&sd.agents.length)&&!months.length;
+const legacy=!S.uid&&S.agents&&S.agents.length;
+LAST={set:sd?stab({name:sd.name||"",manager:sd.manager||"",agents:sd.agents||[],crit:sd.crit||[]}):"",m:{}};
+months.forEach(([id,d])=>LAST.m[id]=stab(d));
+if(cloudEmpty&&legacy&&confirm(t().migT)){
+S.uid=USER.uid;S.svcId=svc;S.setup=1;if(sd&&sd.name)S.service=sd.name;
+}else{
+const same=S.uid===USER.uid;
+S={setup:1,uid:USER.uid,svcId:svc,hospital:"مركز استطباب كيفه",service:(sd&&sd.name)||svc,manager:(sd&&sd.manager)||"",
+agents:(sd&&sd.agents)||[],crit:(sd&&sd.crit&&sd.crit.length)?sd.crit:DEF.map(c=>Object.assign({},c)),data:{},
+created:same&&S.created?S.created:Date.now(),pin:same?S.pin||"":"",lastBk:same?S.lastBk||0:0};
+months.forEach(([id,d])=>S.data[id]=d)}
+saveLocal();flush();subscribe()}
+
+function unsub(){UNS.forEach(f=>{try{f()}catch(e){}});UNS=[]}
+function subscribe(){unsub();const sref=F.doc(db,"services",PROF.svc);
+UNS.push(F.onSnapshot(sref,s=>{if(!s.exists()||s.metadata.hasPendingWrites)return;const d=s.data();
+const set={name:d.name||"",manager:d.manager||"",agents:d.agents||[],crit:d.crit||[]},js=stab(set);
+if(js===LAST.set||stab(setOf())!==LAST.set)return;
+LAST.set=js;if(set.name)S.service=set.name;S.manager=set.manager;S.agents=set.agents;if(set.crit.length)S.crit=set.crit;saveLocal();softRender()},e=>console.error(e)));
+UNS.push(F.onSnapshot(F.collection(sref,"months"),q=>{let ch=0;
+q.docChanges().forEach(c=>{if(c.type=="removed"||c.doc.metadata.hasPendingWrites)return;const id=c.doc.id,d=c.doc.data(),js=stab(d);
+if(js===LAST.m[id])return;const loc=S.data[id];if(loc&&!isEmptyM(loc)&&stab(loc)!==(LAST.m[id]||""))return;
+LAST.m[id]=js;S.data[id]=d;ch=1});
+if(ch){saveLocal();softRender()}},e=>console.error(e)))}
+function softRender(){const a=document.activeElement;if(a&&a.tagName=="INPUT"&&a.type!="checkbox")return;render()}
+
+function schedule(){clearTimeout(FT);FT=setTimeout(flush,1200)}
+function flush(){clearTimeout(FT);if(!db||!PROF||PROF.role!="service"||!PROF.svc)return;
+const sref=F.doc(db,"services",PROF.svc),js=stab(setOf());
+if(js!==LAST.set){LAST.set=js;track(F.setDoc(sref,clean(setOf()),{merge:true}))}
+Object.keys(S.data).forEach(id=>{const m=S.data[id];if(isEmptyM(m)&&LAST.m[id]===undefined)return;const j=stab(m);
+if(j!==LAST.m[id]){LAST.m[id]=j;track(F.setDoc(F.doc(sref,"months",id),clean(m)))}})}
+function track(p){PEND++;updSync();p.then(()=>{PEND--;SERR="";updSync()},e=>{PEND--;SERR=(e&&e.code)||"error";console.error(e);updSync()})}
+function syncTxt(){const T=t();if(SERR)return"⚠️ "+T.syncErr;if(!navigator.onLine)return"📴 "+T.offline;if(PEND)return"⏳ "+T.syncP;return"☁️ "+T.sync0+" ✓"}
+function updSync(){const el=$("#sync");if(el)el.textContent=syncTxt()}
+addEventListener("online",updSync);addEventListener("offline",updSync);
+addEventListener("pagehide",()=>flush());
+
+/* ---- connexion ---- */
+async function doLogin(){const u=$("#lu").value.trim(),p=$("#lp").value;if(!u||!p)return;
+const email=u.includes("@")?u.toLowerCase():u.toLowerCase()+"@kiffaa.com";ui.lerr="";ui.busy=1;ui.lu=u;render();
+try{await U.signInWithEmailAndPassword(auth,email,p)}
+catch(e){const c=(e&&e.code)||"";ui.busy=0;ui.lerr=c.includes("network")?t().netErr:c.includes("too-many")?t().tooMany:t().loginErr;render()}}
+async function doLogout(){const T=t();if(PEND&&!confirm(T.pendWarn))return;if(!PEND&&!confirm(T.cLogout))return;
+flush();unsub();try{await U.signOut(auth)}catch(e){}
+try{await F.terminate(db);await F.clearIndexedDbPersistence(db)}catch(e){}
+try{localStorage.removeItem(KEY)}catch(e){}location.reload()}
+
+/* ---- Direction ---- */
+async function loadDir(){const k=ui.month;ui.dir={k,loading:1,list:[]};render();
+try{const q=await F.getDocs(F.collection(db,"services"));const list=[];
+await Promise.all(q.docs.map(async d=>{const s=d.data();let m=null;
+try{const md=await F.getDoc(F.doc(db,"services",d.id,"months",k));m=md.exists()?md.data():null}catch(e){}
+list.push({id:d.id,service:s.name||d.id,manager:s.manager||"",agents:s.agents||[],crit:(s.crit&&s.crit.length)?s.crit:DEF,data:m?{[k]:m}:{}})}));
+list.sort((a,b)=>a.service.localeCompare(b.service));if(ui.month===k)ui.dir={k,list,loading:0}}
+catch(e){console.error(e);ui.dir={k,list:[],loading:0,err:(e&&e.code)||"error"}}render()}
+async function openSvc(id){ui.adm={id,loading:1};render();
+try{const s=await F.getDoc(F.doc(db,"services",id)),q=await F.getDocs(F.collection(db,"services",id,"months")),d=s.data()||{};
+S={setup:1,service:d.name||id,manager:d.manager||"",agents:d.agents||[],crit:(d.crit&&d.crit.length)?d.crit:DEF.map(c=>Object.assign({},c)),data:{}};
+q.forEach(x=>S.data[x.id]=x.data());ui.adm={id};ui.tab="tableau"}
+catch(e){console.error(e);ui.adm=null;alert(t().errT)}render();scrollTo(0,0)}
+async function loadAcc(){ui.acc={loading:1,list:[]};render();
+try{const q=await F.getDocs(F.collection(db,"users"));ui.acc={list:q.docs.map(d=>Object.assign({uid:d.id},d.data()))}}
+catch(e){console.error(e);ui.acc={list:[],err:(e&&e.code)||"error"}}render()}
+async function addAcc(){const T=t(),uid=$("#auid").value.trim(),role=$("#arole").value,code=$("#acode").value.trim().toLowerCase(),name=$("#aname").value.trim();
+if(!uid){alert(T.badUid);return}if(role=="service"&&!/^[a-z0-9-]{2,30}$/.test(code)){alert(T.badCode);return}
+const prof={role,name:name||code||T.roles[role]};if(role=="service")prof.svc=code;
+try{await F.setDoc(F.doc(db,"users",uid),prof);
+if(role=="service"){const sr=F.doc(db,"services",code),ex=await F.getDoc(sr);if(!ex.exists())await F.setDoc(sr,{name:name||code,manager:"",agents:[],crit:clean(DEF)})}
+alert(T.accOk+" "+(role=="service"?code:"(e-mail)"));ui.dir=null;loadAcc()}catch(e){console.error(e);alert(T.syncErr+" : "+((e&&e.code)||e))}}
+async function delAcc(uid){if(!confirm(t().cDelAcc))return;try{await F.deleteDoc(F.doc(db,"users",uid));loadAcc()}catch(e){alert(t().syncErr)}}
+async function fullBackup(){try{const q=await F.getDocs(F.collection(db,"services")),out={exported:new Date().toISOString(),services:{}};
+for(const d of q.docs){const ms=await F.getDocs(F.collection(db,"services",d.id,"months"));const o=Object.assign({},d.data(),{months:{}});ms.forEach(m=>o.months[m.id]=m.data());out.services[d.id]=o}
+download(out,"sauvegarde-complete-"+new Date().toISOString().slice(0,10)+".json")}catch(e){console.error(e);alert(t().errT)}}
+function download(obj,name){const b=new Blob([JSON.stringify(obj)],{type:"application/json"}),a=document.createElement("a");
+a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove()}
+
+/* ---- petits éléments ---- */
+function mbar(){const[y,m]=ymn();const ar=LANG=="ar";
+return`<div class="mbar"><button data-act="${ar?"nm":"pm"}">‹</button><b>${t().months[m-1]} ${y}</b><button data-act="${ar?"pm":"nm"}">›</button></div>`}
+function langBtn(){return`<button class="lang" data-act="lang">${LANG=="ar"?"Français":"العربية"}</button>`}
+function foot(){return`<div class="foot">© ${LANG=="ar"?"تصميم وتطوير : <b>ديدي العيساوي</b>":"Conception et développement : <b>DIDI ISSAWI</b>"}</div>`}
+function langPick(){return`<div class="two"><button class="btn ghost ${LANG=="ar"?"sel":""}" data-act="setar">العربية</button><button class="btn ghost ${LANG=="fr"?"sel":""}" data-act="setfr">Français</button></div>`}
+const agSub=a=>[a.role,a.mat].filter(Boolean).map(esc).join(" · ");
+const ro=()=>!PROF||PROF.role!="service";
+function msgView(txt,btn){const T=t();return`<header>${langBtn()}<div class="org"><b>${T.center}</b></div><h1>${T.title}</h1></header><main><div class="setting" style="text-align:center;padding:24px 14px"><p>${txt}</p>${btn||""}</div></main>${foot()}`}
+function loginView(){const T=t();return`<header>${langBtn()}<div class="org"><b>${T.center}</b></div><h1>${T.title}</h1><div class="sub">${T.loginT}</div></header><main><div class="setting">
+<h3>${T.user}</h3><input class="in" id="lu" autocomplete="username" autocapitalize="none" spellcheck="false" dir="ltr" value="${esc(ui.lu||"")}">
+<h3>${T.pass}</h3><input class="in" id="lp" type="password" autocomplete="current-password" dir="ltr">
+${ui.lerr?`<div class="notice" style="background:var(--redsoft);color:var(--red);margin:8px 0 0">${ui.lerr}</div>`:""}
+<button class="btn full" data-act="login" style="margin-top:12px" ${ui.busy?"disabled":""}>${ui.busy?T.loading:T.login}</button>
+<div class="hint">${T.loginHint}</div></div></main>${foot()}`}
+
+/* ---- Réglages (surveillant) ---- */
 function vReg(){const T=t();
 let h=`<div class="setting"><h3>${T.lang}</h3>${langPick()}</div>`;
 h+=`<div class="setting"><h3>${T.svc}</h3>
@@ -372,48 +529,71 @@ h+=`<div class="add"><input class="in" id="newcr" placeholder="${T.critPh}"><but
 h+=`<div class="setting"><h3>${T.pinT} — <span style="color:${S.pin?"var(--ok)":"var(--mute)"}">${S.pin?T.pinOn:T.pinOff}</span></h3><div class="hint">${T.pinH}</div>
 <div class="two"><input class="in" id="p1" type="password" inputmode="numeric" maxlength="4" placeholder="${T.pinPh}"><input class="in" id="p2" type="password" inputmode="numeric" maxlength="4" placeholder="${T.pinPh2}"></div>
 <div class="two"><button class="btn" data-act="pinset">${T.pinSet}</button>${S.pin?`<button class="btn del" data-act="pindel">${T.pinDel}</button>`:""}</div></div>`;
-h+=`<div class="setting"><h3>${T.bkT}</h3><div class="hint">${T.bkH}</div>
+h+=`<div class="setting"><h3>${T.bkT}</h3><div class="hint">${T.bkH2}</div>
 <button class="btn ghost full" data-act="backup">${T.bk}</button>
 <button class="btn ghost full" data-act="restore">${T.rs}</button>
 <input type="file" id="rf" accept=".json,application/json" style="display:none"></div>`;
-h+=`<button class="btn ghost full" data-act="dir" style="margin-bottom:12px">${T.dirOpen}</button>`;
 h+=`<div class="setting"><h3>${T.scT}</h3><div class="hint">${T.sc}</div></div>`;
-h+=`<div class="setting"><h3>${T.rzT}</h3><div class="hint">${T.rzH}</div><button class="btn del full" data-act="reset" style="padding:11px">${T.rz}</button></div>`;
+h+=`<div class="setting"><h3>${T.logout}</h3><div class="hint">${T.conn} <b dir="ltr">${esc(USER&&USER.email)}</b></div><button class="btn del full" data-act="logout" style="padding:11px">${T.logout}</button></div>`;
 return h}
 
-function dirView(){const T=t();const[y,m]=ymn(),k=ui.month;
-let h=`<header>${langBtn()}<div class="org"><b>${T.center}</b></div><h1>${T.dirT}</h1><div class="sub">${T.months[m-1]} ${y}</div></header><main>`;
-h+=`<div class="noprint"><button class="btn ghost" data-act="back" style="margin-bottom:10px">${T.back}</button><div class="hint">${T.dirH}</div>
-<button class="btn full" data-act="imp">${T.imp}</button><input type="file" id="df" accept=".json,application/json" multiple style="display:none">`;
-DR.files.forEach((f,i)=>{h+=`<div class="row"><span>${esc(f.service)}${f.manager?` <span class="small">${esc(f.manager)}</span>`:""}</span><button class="btn del" data-act="rmf" data-i="${i}">✕</button></div>`});
-h+=`</div>`;
-if(!DR.files.length)return h+`<div class="empty">${T.noFiles}</div></main>${foot()}`;
-h+=mbar();
-const svc=DR.files.map(f=>{const ag=(f.agents||[]).map(a=>({a,s:statsOf(f,k,a.id),svc:f.service})).filter(x=>x.s.moy!==null);
-const avg=ag.length?ag.reduce((p,x)=>p+x.s.n20,0)/ag.length:null;
-const best=ag.slice().sort((p,q)=>q.s.n20-p.s.n20)[0];return{f,ag,avg,best}}).sort((p,q)=>(q.avg??-1)-(p.avg??-1));
-h+=`<div class="report"><div class="rhead"><b>${T.center}</b><h2>${T.dirRep}</h2>${T.months[m-1]} ${y}</div><h3 style="font-size:14px">${T.bySvc}</h3>`;
+/* ---- Direction : accueil ---- */
+function vDirHome(){const T=t(),[y,m]=ymn(),k=ui.month;
+if(!ui.dir||ui.dir.k!==k){if(!(ui.dir&&ui.dir.loading))setTimeout(loadDir);return mbar()+`<div class="empty">${T.loading}</div>`}
+if(ui.dir.loading)return mbar()+`<div class="empty">${T.loading}</div>`;
+let h=`<div class="hint noprint">${T.dirLive}</div><button class="btn ghost sm noprint" data-act="refresh" style="margin-bottom:8px">↻ ${T.refresh}</button>`+mbar();
+if(ui.dir.err)return h+`<div class="notice">${T.errT}</div>`;
+if(!ui.dir.list.length)return h+`<div class="empty">${T.noSvc}</div>`;
+const svc=ui.dir.list.map(f=>{const ag=(f.agents||[]).map(a=>({a,s:statsOf(f,k,a.id),svc:f.service})).filter(x=>x.s.moy!==null);
+const avg=ag.length?ag.reduce((p,x)=>p+x.s.n20,0)/ag.length:null;const best=ag.slice().sort((p,q)=>q.s.n20-p.s.n20)[0];return{f,ag,avg,best}}).sort((p,q)=>(q.avg??-1)-(p.avg??-1));
+h+=`<div class="report"><div class="rhead"><b>${T.center}</b><h2>${T.dirRep2}</h2>${T.months[m-1]} ${y}</div><h3 style="font-size:14px">${T.bySvc}</h3>`;
 let r=0;
 svc.forEach(({f,ag,avg,best})=>{if(avg!==null)r++;const[mt,mc]=mention(avg);
-h+=`<div class="svcc"><div class="top"><span class="pos">${avg===null?"–":r}</span><span class="nm">${esc(f.service)}<span class="small">${ag.length} ${T.nbAg}${best?` · ${T.best} ${esc(best.a.name)} (${f1(best.s.n20)})`:""}</span><div class="mention" style="color:${mc}">${mt}</div></span><span class="note">${f1(avg)}<small> /20</small></span></div></div>`});
+h+=`<div class="svcc" data-open="${esc(f.id)}" style="cursor:pointer"><div class="top"><span class="pos">${avg===null?"–":r}</span><span class="nm">${esc(f.service)}<span class="small">${ag.length} ${T.nbAg}${best?` · ${T.best} ${esc(best.a.name)} (${f1(best.s.n20)})`:""}</span><div class="mention" style="color:${mc}">${mt}</div></span><span class="note">${f1(avg)}<small> /20</small></span></div></div>`});
 const all=[].concat(...svc.map(x=>x.ag)).sort((p,q)=>q.s.n20-p.s.n20);
 h+=`<h3 style="font-size:14px;margin-top:16px">${T.allRank}</h3>`;
 if(all.length){h+=`<div class="tablewrap"><table class="rep"><tr><th>${T.rk}</th><th>${T.agent}</th><th>${T.svc}</th><th>/20</th><th>${T.mt}</th></tr>`;
 all.forEach((x,i)=>{h+=`<tr><td>${i+1}</td><td class="n"><b>${esc(x.a.name)}</b>${agSub(x.a)?`<span class="small">${agSub(x.a)}</span>`:""}</td><td>${esc(x.svc)}</td><td><b>${f1(x.s.n20)}</b></td><td>${mention(x.s.n20)[0]}</td></tr>`});
 h+=`</table></div>`}else h+=`<div class="hint">${T.noNotes}</div>`;
 h+=`<div style="margin-top:18px;font-size:13px">${T.doneAt} ${new Date().toLocaleDateString("fr-FR")}</div><div class="sig"><div></div><div>${T.sigD}</div></div></div>`;
-return h+`<button class="btn full noprint" data-act="print" style="margin-top:12px">${T.printRep}</button></main>${foot()}`}
+return h+`<button class="btn full noprint" data-act="print" style="margin-top:12px">${T.printRep}</button>`}
 
+/* ---- Super-admin : comptes ---- */
+function vAcc(){const T=t();if(!ui.acc){setTimeout(loadAcc);return`<div class="empty">${T.loading}</div>`}
+if(ui.acc.loading)return`<div class="empty">${T.loading}</div>`;
+let h=`<div class="setting"><h3>${T.addAcc}</h3><div class="hint">${T.accH}</div>
+<input class="in" id="auid" dir="ltr" placeholder="${T.uidPh}">
+<select id="arole" class="in" style="max-width:none"><option value="service">${T.roles.service}</option><option value="admin">${T.roles.admin}</option><option value="super">${T.roles.super}</option></select>
+<input class="in" id="acode" dir="ltr" placeholder="${T.codePh}">
+<input class="in" id="aname" placeholder="${T.namePh}">
+<button class="btn full" data-act="addacc">${T.addAcc}</button></div>`;
+h+=`<div class="setting"><h3>${T.accList} (${ui.acc.list.length})</h3>`;
+if(ui.acc.err)h+=`<div class="notice">${T.errT}</div>`;
+ui.acc.list.slice().sort((a,b)=>(a.role+a.name).localeCompare(b.role+b.name)).forEach(u=>{const me=USER&&u.uid===USER.uid;
+h+=`<div class="row"><span><b>${esc(u.name||"—")}</b>${me?` <span class="small" style="display:inline">(${T.you})</span>`:""}<span class="small">${esc((T.roles[u.role]||u.role))}${u.svc?` · <span dir="ltr">${esc(u.svc)}</span>`:""} · <span dir="ltr">${esc(u.uid.slice(0,8))}…</span></span></span>${me?"":`<button class="btn del" data-act="delacc" data-id="${esc(u.uid)}">✕</button>`}</div>`});
+h+=`</div><button class="btn ghost full" data-act="fullbk">${T.fullBk}</button>`;
+return h}
+
+/* ---- rendu ---- */
 function render(){
-applyDir();const app=$("#app");
-if(S.setup&&S.pin&&ui.locked){app.innerHTML=lockView();return}
-if(ui.view=="dir"){app.innerHTML=dirView();return}
-if(!S.setup){app.innerHTML=setupView();return}
-const T=t(),y0=scrollY,ds=$("#days"),sl=ds?ds.scrollLeft:null;
-const[y,m]=ymn();
-const keys=["saisie","tableau","classement","rapport","reglages"];
-const V={saisie:vSaisie,tableau:vTableau,classement:vClass,rapport:vRapport,reglages:vReg};
-app.innerHTML=`<header>${langBtn()}<div class="org"><b>${T.center}</b><br>${T.svc} : ${esc(S.service)}${S.manager?" · "+esc(S.manager):""}</div><h1>${T.title}</h1><div class="sub">${T.months[m-1]} ${y} · ${T.sub}</div></header><nav>${keys.map((k,i)=>`<button data-tab="${k}" class="${ui.tab==k?"on":""}">${T.tabs[i]}</button>`).join("")}</nav><main>${(V[ui.tab]||vSaisie)()}</main>${foot()}`;
+applyDir();const app=$("#app"),T=t();
+if(BOOT=="loading"){app.innerHTML=msgView(T.loading);return}
+if(BOOT=="neterr"){app.innerHTML=msgView(T.netErr,`<button class="btn" data-act="reload">${T.retry}</button>`);return}
+if(BOOT=="login"||!USER){app.innerHTML=loginView();return}
+if(BOOT=="noprof"){app.innerHTML=msgView(T.noProf,`<button class="btn del" data-act="logout">${T.logout}</button>`);return}
+if(BOOT=="err"){app.innerHTML=msgView(T.errT,`<button class="btn" data-act="reload">${T.retry}</button> <button class="btn del" data-act="logout">${T.logout}</button>`);return}
+const y0=scrollY,ds=$("#days"),sl=ds?ds.scrollLeft:null,[y,m]=ymn();
+if(PROF.role=="service"){
+if(S.pin&&ui.locked){app.innerHTML=lockView();return}
+const keys=["saisie","tableau","classement","rapport","reglages"],V={saisie:vSaisie,tableau:vTableau,classement:vClass,rapport:vRapport,reglages:vReg};
+app.innerHTML=`<header>${langBtn()}<div class="org"><b>${T.center}</b><br>${T.svc} : ${esc(S.service)}${S.manager?" · "+esc(S.manager):""}</div><h1>${T.title}</h1><div class="sub">${T.months[m-1]} ${y} · <span id="sync">${syncTxt()}</span></div></header><nav>${keys.map((k,i)=>`<button data-tab="${k}" class="${ui.tab==k?"on":""}">${T.tabs[i]}</button>`).join("")}</nav><main>${(V[ui.tab]||vSaisie)()}</main>${foot()}`}
+else if(ui.adm){
+if(ui.adm.loading){app.innerHTML=msgView(T.loading);return}
+const keys=["tableau","classement","rapport"],V={tableau:vTableau,classement:vClass,rapport:vRapport};if(!V[ui.tab])ui.tab="tableau";
+app.innerHTML=`<header>${langBtn()}<div class="org"><b>${T.center}</b><br>${T.svc} : ${esc(S.service)}${S.manager?" · "+esc(S.manager):""}</div><h1>${T.title}</h1><div class="sub">${T.months[m-1]} ${y} · 👁 ${T.roView}</div></header><nav>${keys.map(k=>`<button data-tab="${k}" class="${ui.tab==k?"on":""}">${T.tabs[["saisie","tableau","classement","rapport","reglages"].indexOf(k)]}</button>`).join("")}</nav><main><button class="btn ghost sm noprint" data-act="backsvc" style="margin-bottom:10px">${T.backSvcs}</button>${V[ui.tab]()}</main>${foot()}`}
+else{
+const keys=PROF.role=="super"?[["services",T.svcs],["comptes",T.accts]]:[["services",T.svcs]];if(!keys.some(k=>k[0]==ui.tab))ui.tab="services";
+app.innerHTML=`<header>${langBtn()}<div class="org"><b>${T.center}</b><br>${esc(PROF.name||"")} · ${esc(T.roles[PROF.role]||"")}</div><h1>${T.dirT}</h1><div class="sub"><button class="chip" data-act="logout" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.5)">${T.logout}</button></div></header><nav>${keys.map(([k,l])=>`<button data-tab="${k}" class="${ui.tab==k?"on":""}">${l}</button>`).join("")}</nav><main>${ui.tab=="comptes"?vAcc():vDirHome()}</main>${foot()}`}
 const nd2=$("#days");
 if(nd2){if(sl!==null)nd2.scrollLeft=sl;else{const on=nd2.querySelector(".on");if(on)on.scrollIntoView({inline:"center",block:"nearest"})}}
 scrollTo(0,y0)}
@@ -421,40 +601,43 @@ scrollTo(0,y0)}
 /* ---- actions ---- */
 function shiftMonth(k){const[y,m]=ymn();const dt=new Date(y,m-1+k,1);ui.month=dt.getFullYear()+"-"+pad(dt.getMonth()+1);ui.day=1;render()}
 function slug(s){return String(s||"service").trim().replace(/[^\p{L}\p{N}-]+/gu,"-").slice(0,40)}
-function backup(){const b=new Blob([JSON.stringify(S)],{type:"application/json"});const a=document.createElement("a");
-a.href=URL.createObjectURL(b);a.download="evaluation-"+slug(S.service)+"-"+new Date().toISOString().slice(0,10)+".json";
-document.body.appendChild(a);a.click();a.remove();S.lastBk=Date.now();save();setTimeout(render,300)}
-function setLang(l){
-if(!S.setup&&ui.view!="dir"){const sv=$("#ss"),sm=$("#sm");ui.draft={s:sv?sv.value:"",m:sm?sm.value:""}}
-S.lang=l;if(S.setup)save();else try{localStorage.setItem("evalpro-lang",l)}catch(e){}
-render();
-if(!S.setup&&ui.draft&&$("#ss")){$("#ss").value=ui.draft.s;$("#sm").value=ui.draft.m}}
-try{if(!S.setup){const l=localStorage.getItem("evalpro-lang");if(l)S.lang=l}}catch(e){}
-function readFiles(files,cb){let n=files.length,out=[];if(!n)return;
-[...files].forEach(f=>{const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(o&&o.agents&&o.crit)out.push(o)}catch(e){}if(--n==0)cb(out)};r.onerror=()=>{if(--n==0)cb(out)};r.readAsText(f)})}
+function backup(){download(S,"evaluation-"+slug(S.service)+"-"+new Date().toISOString().slice(0,10)+".json");S.lastBk=Date.now();saveLocal();setTimeout(render,300)}
+function setLang(l){LANG=l;try{localStorage.setItem(LKEY,l)}catch(e){}const lu=$("#lu");if(lu)ui.lu=lu.value;render()}
+function readFile(file,cb){const r=new FileReader();r.onload=()=>{let o=null;try{o=JSON.parse(r.result)}catch(e){}cb(o&&o.agents&&o.crit?o:null)};r.readAsText(file)}
 function move(id,k){const i=S.agents.findIndex(a=>a.id==id),j=i+k;if(i<0||j<0||j>=S.agents.length)return;
 const a=S.agents;[a[i],a[j]]=[a[j],a[i]];save();render()}
 
+document.addEventListener("keydown",e=>{if(e.key=="Enter"&&(e.target.id=="lp"||e.target.id=="lu"))doLogin()});
 document.addEventListener("click",e=>{
+const card=e.target.closest("[data-open]");if(card&&!e.target.closest("button")){openSvc(card.dataset.open);return}
 const b=e.target.closest("button");if(!b)return;const D=b.dataset,T=t();
 if(D.kp!==undefined){if(D.kp=="x")ui.pin=ui.pin.slice(0,-1);else if(ui.pin.length<4)ui.pin+=D.kp;ui.pinErr=0;
 if(ui.pin.length==4){if(ui.pin===S.pin){ui.locked=false;ui.pin=""}else{ui.pin="";ui.pinErr=1}}render();return}
 if(D.tab){ui.tab=D.tab;render();scrollTo(0,0);return}
 if(D.day){ui.day=+D.day;render();scrollTo(0,0);return}
-if(D.p!==undefined){const p=+D.p,cur=get(ui.day,D.a,D.c);setv(ui.day,D.a,D.c,cur===p?undefined:p);return}
-if(D.st!==undefined){setSt(ui.day,D.a,D.st);return}
+if(!ro()&&D.p!==undefined){const p=+D.p,cur=get(ui.day,D.a,D.c);setv(ui.day,D.a,D.c,cur===p?undefined:p);return}
+if(!ro()&&D.st!==undefined){setSt(ui.day,D.a,D.st);return}
 switch(D.act){
-case"lang":setLang(S.lang=="ar"?"fr":"ar");break;
+case"lang":setLang(LANG=="ar"?"fr":"ar");break;
 case"setar":setLang("ar");break;
 case"setfr":setLang("fr");break;
-case"start":{const sv=$("#ss").value.trim();if(!sv){alert(T.needSvc);return}
-S.service=sv;S.manager=$("#sm").value.trim();S.setup=1;S.created=Date.now();ui.tab="reglages";save();render();break}
+case"login":doLogin();break;
+case"logout":doLogout();break;
+case"reload":location.reload();break;
 case"pm":shiftMonth(-1);break;
 case"nm":shiftMonth(1);break;
-case"a5":all5(ui.day,D.id);save();render();break;
-case"d5":S.agents.forEach(a=>all5(ui.day,a.id));save();render();break;
 case"rm":ui.rep="m";render();break;
 case"ra":ui.rep="a";render();break;
+case"print":window.print();break;
+case"refresh":ui.dir=null;render();break;
+case"backsvc":ui.adm=null;ui.tab="services";S=emptyS();render();scrollTo(0,0);break;
+case"addacc":addAcc();break;
+case"delacc":delAcc(D.id);break;
+case"fullbk":fullBackup();break}
+if(ro())return;
+switch(D.act){
+case"a5":all5(ui.day,D.id);save();render();break;
+case"d5":S.agents.forEach(a=>all5(ui.day,a.id));save();render();break;
 case"addag":{const v=$("#newag").value.trim();if(!v)return;S.agents.push({id:"a"+Date.now(),name:v,role:$("#newrole").value.trim(),mat:$("#newmat").value.trim()});save();render();break}
 case"delag":if(confirm(T.cDelAg)){S.agents=S.agents.filter(a=>a.id!=D.id);save();render()}break;
 case"up":move(D.id,-1);break;
@@ -465,36 +648,26 @@ const si=Math.max(0,L.findIndex(a=>a.id==$("#gs").value));m.g={};for(let d=1;d<=
 save();alert(T.gDone);render();break}
 case"addcrit":{const v=$("#newcr").value.trim();if(!v)return;S.crit.push({id:"c"+Date.now(),lb:v,on:1});save();render();break}
 case"delcrit":if(confirm(T.cDelCr)){S.crit=S.crit.filter(c=>c.id!=D.id);save();render()}break;
-case"pinset":{const a=$("#p1").value,c=$("#p2").value;if(!/^\d{4}$/.test(a)||a!==c){alert(T.pinBad);return}S.pin=a;save();alert(T.pinOk);render();break}
-case"pindel":S.pin="";save();render();break;
+case"pinset":{const a=$("#p1").value,c=$("#p2").value;if(!/^\d{4}$/.test(a)||a!==c){alert(T.pinBad);return}S.pin=a;saveLocal();alert(T.pinOk);render();break}
+case"pindel":S.pin="";saveLocal();render();break;
 case"backup":backup();break;
-case"restore":$("#rf").click();break;
-case"print":window.print();break;
-case"dir":ui.view="dir";render();scrollTo(0,0);break;
-case"back":ui.view="app";if(S.setup)ui.tab="reglages";render();scrollTo(0,0);break;
-case"imp":$("#df").click();break;
-case"rmf":if(confirm(T.rmSvc)){DR.files.splice(+D.i,1);saveD();render()}break;
-case"reset":if(confirm(T.rz1)&&confirm(T.rz2)){const l=S.lang;try{localStorage.removeItem(KEY)}catch(x){}S=load();S.lang=l;ui.tab="saisie";ui.locked=false;render();scrollTo(0,0)}break}
+case"restore":$("#rf").click();break}
 });
 document.addEventListener("change",e=>{
-const el=e.target,D=el.dataset||{},T=t();
+const el=e.target,D=el.dataset||{},T=t();if(ro())return;
 if(D.obs!==undefined){const m=M(),d=ui.day;m.ob[d]=m.ob[d]||{};const v=el.value.trim();if(v)m.ob[d][D.obs]=v;else delete m.ob[d][D.obs];save();return}
 if(D.gsel!==undefined){const m=M();if(el.value)m.g[ui.day]=el.value;else delete m.g[ui.day];save();render();return}
 if(D.crit){const c=S.crit.find(x=>x.id==D.crit);if(c){c.on=el.checked?1:0;save()}return}
 if(D.ag){const a=S.agents.find(x=>x.id==D.ag);if(a){const v=el.value.trim();if(D.k=="name"&&!v){el.value=a.name;return}a[D.k]=v;save()}return}
 if(D.agg){const a=S.agents.find(x=>x.id==D.agg);if(a){a.ng=el.checked?0:1;save();render()}return}
 if(D.f){S[D.f]=el.value.trim();save();render();return}
-if(el.id=="rf"&&el.files[0]){readFiles([el.files[0]],o=>{if(!o.length){alert(T.bad);return}
-if(confirm(T.cRs)){const l=S.lang;S=o[0];if(!S.lang)S.lang=l;S.setup=1;if(!S.created)S.created=Date.now();ui.locked=false;save();render()}});el.value="";return}
-if(el.id=="df"&&el.files.length){readFiles(el.files,o=>{if(!o.length){alert(T.bad);return}
-o.forEach(x=>{const f={service:x.service||"?",manager:x.manager||"",agents:x.agents,crit:x.crit,data:x.data||{}};
-const i=DR.files.findIndex(z=>z.service==f.service&&z.manager==f.manager);if(i>=0)DR.files[i]=f;else DR.files.push(f)});
-saveD();alert(o.length+" "+T.impOk);render()});el.value=""}
+if(el.id=="rf"&&el.files[0]){readFile(el.files[0],o=>{if(!o){alert(T.bad);return}
+if(confirm(T.cRs)){S.agents=o.agents;S.crit=o.crit;S.data=o.data||{};if(o.service)S.service=o.service;if(o.manager)S.manager=o.manager;save();render()}});el.value=""}
 });
 document.addEventListener("visibilitychange",()=>{
-if(document.hidden)ui.hid=Date.now();
-else if(S.setup&&S.pin&&!ui.locked&&ui.hid&&Date.now()-ui.hid>60000){ui.locked=true;ui.pin="";render()}});
-render();
+if(document.hidden){ui.hid=Date.now();flush()}
+else if(PROF&&PROF.role=="service"&&S.pin&&!ui.locked&&ui.hid&&Date.now()-ui.hid>60000){ui.locked=true;ui.pin="";render()}});
+boot();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
