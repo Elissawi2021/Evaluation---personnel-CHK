@@ -1,4 +1,4 @@
-const C = "evalpro-v1";
+const C = "evalpro-v2";
 const F = ["./", "index.html", "manifest.json", "icon.svg"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(C).then(c => c.addAll(F)));
@@ -10,11 +10,14 @@ self.addEventListener("activate", e => {
 });
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
+  const u = new URL(e.request.url);
+  const own = u.origin === self.location.origin;
+  const lib = u.hostname === "www.gstatic.com" && u.pathname.startsWith("/firebasejs/");
+  if (!own && !lib) return;
   e.respondWith(
     fetch(e.request).then(r => {
-      const copy = r.clone();
-      caches.open(C).then(c => c.put(e.request, copy));
+      if (r.ok) { const copy = r.clone(); caches.open(C).then(c => c.put(e.request, copy)); }
       return r;
-    }).catch(() => caches.match(e.request).then(r => r || caches.match("index.html")))
+    }).catch(() => caches.match(e.request).then(r => r || (own ? caches.match("index.html") : undefined)))
   );
 });
