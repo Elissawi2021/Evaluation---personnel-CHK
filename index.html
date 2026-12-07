@@ -206,7 +206,7 @@ rzT:"إعادة الضبط",rzH:"يمسح كل الموظفين والنقاط �
 bkRem:"مرّ أكثر من شهر دون نسخة احتياطية. نزّلها وأرسلها لنفسك على واتساب.",bkNow:"نسخ احتياطي الآن",
 gT:"المداومة التلقائية",gH:"الموظفون المؤشَّر عليهم «يشارك في المداومة» يداومون بالتناوب، واحد كل يوم، حسب ترتيب القائمة (الأسهم ↑↓).",gStart:"المداوم يوم 1 :",gGo:"توزيع مداومة هذا الشهر",gConf:"استبدال المداومة المسجلة لهذا الشهر؟",gNone:"لا يوجد موظف يشارك في المداومة.",gDone:"تم توزيع مداومة الشهر.",
 pinT:"الرمز السري",pinH:"يحمي التطبيق برمز من 4 أرقام. إذا نسيته يجب مسح البيانات، فاحتفظ دائماً بنسخة احتياطية.",pinPh:"رمز جديد (4 أرقام)",pinPh2:"تأكيد الرمز",pinSet:"حفظ الرمز",pinDel:"حذف الرمز",pinBad:"يجب أن يتكون الرمز من 4 أرقام، متطابقة في الخانتين.",pinOk:"تم حفظ الرمز.",pinOn:"الرمز مفعَّل ✓",pinOff:"لا يوجد رمز",lockT:"أدخل رمزك السري",lockBad:"رمز خاطئ",
-mon:"شهري",ann:"سنوي",repTitle:"التقرير الشهري لتقييم الموظفين",annTitle:"الحصيلة السنوية لتقييم الموظفين",year:"سنة",rk:"الرتبة",jn:"أيام منقَّطة",ab:"غياب",cg:"عطلة",ml:"مرض",mt:"التقدير",obsT:"الملاحظات",noObs:"لا توجد ملاحظات.",sigS:"مراقب القسم",sigC:"رئيس المصلحة",sigD:"المدير",doneAt:"كيفه، بتاريخ",yr:"المعدل السنوي",respo:"مراقب القسم",printRep:"طباعة / حفظ PDF",
+mon:"شهري",ann:"سنوي",repTitle:"التقرير الشهري لتقييم الموظفين",annTitle:"الحصيلة السنوية لتقييم الموظفين",year:"سنة",rk:"الرتبة",jn:"أيام منقَّطة",ab:"غياب",cg:"عطلة",ml:"مرض",mt:"التقدير",obsT:"الملاحظات",noObs:"لا توجد ملاحظات.",sigS:"مراقب القسم",sigC:"رئيس القسم",sigD:"المدير",doneAt:"كيفه، بتاريخ",yr:"المعدل السنوي",respo:"مراقب القسم",printRep:"طباعة / حفظ PDF",
 dirT:"فضاء الإدارة",dirOpen:"فضاء الإدارة (المدير)",dirH:"استورد ملفات النسخ الاحتياطية التي يرسلها رؤساء المصالح لمقارنة المصالح. الملفات تبقى في هذا الهاتف، وإعادة استيراد ملف مصلحة يستبدل القديم.",imp:"استيراد ملفات",back:"→ رجوع",bySvc:"حسب المصلحة",allRank:"الترتيب العام",nbAg:"موظف مقيَّم",best:"الأفضل :",noFiles:"لم يتم استيراد أي ملف.",rmSvc:"حذف هذه المصلحة؟",impOk:"ملف/ملفات تم استيرادها.",dirRep:"حصيلة المصالح",
 months:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],
 wd:["أحد","إثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"],wd1:["ح","ن","ث","ر","خ","ج","س"]}};
@@ -228,7 +228,7 @@ roles:{service:"Surveillant de service",admin:"Direction (lecture seule)",super:
 addAcc:"Enregistrer le compte",cDelAcc:"Retirer l'accès de ce compte ?",accOk:"Compte configuré. Identifiant de connexion :",badCode:"Identifiant invalide : lettres minuscules, chiffres et tirets uniquement (2 à 30 caractères).",badUid:"Collez l'UID du compte.",
 fullBk:"Télécharger une sauvegarde complète (tous les services)",accList:"Comptes existants",you:"vous",
 bkH2:"Vos données sont enregistrées en ligne dans votre compte. Vous pouvez aussi garder une copie de sécurité sur ce téléphone.",
-dirRep2:"Synthèse des services"});
+dirRep2:"Synthèse des services",dvSvc:"Classement par service",dvAll:"Classement général (tous les services)",noMat:"Ajouter cet agent sans matricule ? La Direction en a besoin pour l'identifier.",dupMat:"Ce matricule est déjà utilisé par :",missMat:"agent(s) sans matricule. Complétez les cases en rouge."});
 Object.assign(TX.ar,{
 loading:"جارٍ التحميل…",loginT:"تسجيل الدخول",user:"اسم الحساب",pass:"كلمة السر",login:"دخول",
 loginErr:"اسم الحساب أو كلمة السر غير صحيحة.",netErr:"لا يوجد اتصال بالإنترنت. أول دخول يحتاج إلى الإنترنت.",tooMany:"محاولات كثيرة. أعد المحاولة بعد دقائق.",
@@ -245,7 +245,7 @@ roles:{service:"مراقب قسم",admin:"الإدارة (اطلاع فقط)",su
 addAcc:"حفظ الحساب",cDelAcc:"سحب صلاحية هذا الحساب؟",accOk:"تم إعداد الحساب. اسم الدخول:",badCode:"اسم غير صالح: حروف لاتينية صغيرة وأرقام وشرطات فقط (من 2 إلى 30).",badUid:"الصق الـ UID الخاص بالحساب.",
 fullBk:"تنزيل نسخة احتياطية كاملة (كل المصالح)",accList:"الحسابات الموجودة",you:"أنت",
 bkH2:"بياناتك محفوظة على الإنترنت في حسابك. ويمكنك أيضاً الاحتفاظ بنسخة أمان في هذا الهاتف.",
-dirRep2:"حصيلة المصالح"});
+dirRep2:"حصيلة المصالح",dvSvc:"الترتيب داخل كل مصلحة",dvAll:"الترتيب العام (كل المصالح)",noMat:"إضافة هذا الموظف دون رقم وظيفي؟ الإدارة تحتاجه للتعرف عليه.",dupMat:"هذا الرقم الوظيفي مستعمل من قبل:",missMat:"موظف دون رقم وظيفي. أكمل الخانات الحمراء."});
 /* ---- calculs (valables pour n'importe quel fichier) ---- */
 const ndk=k=>{const[y,m]=k.split("-").map(Number);return new Date(y,m,0).getDate()};
 const MD=(st,k)=>{const m=(st.data||{})[k]||{};return{sc:m.sc||{},ob:m.ob||{},g:m.g||{},st:m.st||{}}};
@@ -259,7 +259,7 @@ for(let d=1;d<=n;d++){const x=stOf(st,k,d,aid);if(x&&cnt[x]!==undefined)cnt[x]++
 actOf(st).forEach(c=>{let a=0,b=0;for(let d=1;d<=n;d++){if(stOf(st,k,d,aid))continue;if(c.garde&&m.g[d]!==aid)continue;
 const v=((m.sc[d]||{})[aid]||{})[c.id];if(v!==undefined){a+=v;b++;J.add(d)}}per[c.id]=b?a/b:null;s+=a;q+=b});
 return Object.assign({per,moy:q?s/q:null,n20:q?s/q*4:null,jours:J.size},cnt)}
-function mention(n){const m=t().ment;if(n===null)return[m[0],"#6b7682"];
+function mention(n){const m=t().ment;if(n===null||n===undefined)return[m[0],"#6b7682"];n=Math.round(n*10)/10;
 if(n>=16)return[m[1],"#1d7a3a"];if(n>=14)return[m[2],"#2f8a4a"];
 if(n>=12)return[m[3],"#0f6e78"];if(n>=10)return[m[4],"#a35d00"];return[m[5],"#b4232a"]}
 
@@ -343,9 +343,9 @@ if(ui.rep=="m"){
 const L=S.agents.map(a=>({a,s:stats(a.id)})).sort((x,y)=>(y.s.moy??-1)-(x.s.moy??-1));
 let r=0;
 h+=`<div class="report">`+repHead(T.repTitle,`${T.months[m-1]} ${y}`);
-h+=`<div class="tablewrap"><table class="rep"><tr><th>${T.rk}</th><th>${T.agent}</th><th>${T.jn}</th><th>${T.ab}</th><th>${T.cg}</th><th>${T.ml}</th><th>/20</th><th>${T.mt}</th></tr>`;
+h+=`<div class="tablewrap"><table class="rep"><tr><th>${T.rk}</th><th>${T.agent}</th><th>${T.matPh}</th><th>${T.jn}</th><th>${T.ab}</th><th>${T.cg}</th><th>${T.ml}</th><th>/20</th><th>${T.mt}</th></tr>`;
 L.forEach(({a,s})=>{if(s.moy!==null)r++;const[mt]=mention(s.n20),sub=agSub(a);
-h+=`<tr><td>${s.moy===null?"–":r}</td><td class="n"><b>${esc(a.name)}</b>${sub?`<span class="small">${sub}</span>`:""}</td><td>${s.jours}</td><td>${s.abs}</td><td>${s.cong}</td><td>${s.mal}</td><td><b>${f1(s.n20)}</b></td><td>${mt}</td></tr>`});
+h+=`<tr><td>${s.moy===null?"–":r}</td><td class="n"><b>${esc(a.name)}</b>${a.role?`<span class="small">${esc(a.role)}</span>`:""}</td><td dir="ltr">${esc(a.mat||"—")}</td><td>${s.jours}</td><td>${s.abs}</td><td>${s.cong}</td><td>${s.mal}</td><td><b>${f1(s.n20)}</b></td><td>${mt}</td></tr>`});
 h+=`</table></div><h3 style="font-size:14px;margin:16px 0 4px">${T.obsT}</h3>`;
 const ob=M().ob;let any=0;
 S.agents.forEach(a=>{const items=Object.keys(ob).map(Number).sort((p,q)=>p-q).filter(d=>ob[d]&&ob[d][a.id]).map(d=>`<li>${pad(d)}/${pad(m)} : ${esc(ob[d][a.id])}</li>`);
@@ -354,10 +354,10 @@ if(!any)h+=`<div class="hint">${T.noObs}</div>`;
 h+=`<div class="legend">${esc(T.legR)}</div>`+sigs()+`</div>`;
 }else{
 h+=`<div class="report">`+repHead(T.annTitle,`${T.year} ${y}`);
-h+=`<div class="tablewrap"><table class="rep"><tr><th>${T.agent}</th>${T.months.map((x,i)=>`<th>${i+1}</th>`).join("")}<th>${T.yr}</th><th>${T.mt}</th></tr>`;
+h+=`<div class="tablewrap"><table class="rep"><tr><th>${T.agent}</th><th>${T.matPh}</th>${T.months.map((x,i)=>`<th>${i+1}</th>`).join("")}<th>${T.yr}</th><th>${T.mt}</th></tr>`;
 const rows=S.agents.map(a=>{const v=T.months.map((x,i)=>statsOf(S,y+"-"+pad(i+1),a.id).n20);const ok=v.filter(z=>z!==null);
 return{a,v,yr:ok.length?ok.reduce((p,q)=>p+q,0)/ok.length:null}}).sort((p,q)=>(q.yr??-1)-(p.yr??-1));
-rows.forEach(({a,v,yr})=>{h+=`<tr><td class="n"><b>${esc(a.name)}</b></td>${v.map(z=>`<td>${z===null?"":f1(z)}</td>`).join("")}<td><b>${f1(yr)}</b></td><td>${mention(yr)[0]}</td></tr>`});
+rows.forEach(({a,v,yr})=>{h+=`<tr><td class="n"><b>${esc(a.name)}</b></td><td dir="ltr">${esc(a.mat||"—")}</td>${v.map(z=>`<td>${z===null?"":f1(z)}</td>`).join("")}<td><b>${f1(yr)}</b></td><td>${mention(yr)[0]}</td></tr>`});
 h+=`</table></div><div class="legend">${esc(T.legR)}</div>`+sigs()+`</div>`}
 return h+`<button class="btn full noprint" data-act="print" style="margin-top:12px">${T.printRep}</button>`}
 
@@ -514,9 +514,9 @@ let h=`<div class="setting"><h3>${T.lang}</h3>${langPick()}</div>`;
 h+=`<div class="setting"><h3>${T.svc}</h3>
 <input class="in" data-f="service" placeholder="${T.svcPh}" value="${esc(S.service)}">
 <input class="in" data-f="manager" placeholder="${T.mgrPh}" value="${esc(S.manager)}"></div>`;
-h+=`<div class="setting"><h3>${T.agents} (${S.agents.length})</h3>`;
+const nm=S.agents.filter(a=>!(a.mat||"").trim()).length;h+=`<div class="setting"><h3>${T.agents} (${S.agents.length})</h3>${nm?`<div class="notice">⚠️ ${nm} ${T.missMat}</div>`:""}`;
 S.agents.forEach(a=>{h+=`<div class="agc"><div class="agrow"><input class="in" style="font-weight:700" data-ag="${a.id}" data-k="name" value="${esc(a.name)}"><button class="ar" data-act="up" data-id="${a.id}">↑</button><button class="ar" data-act="dn" data-id="${a.id}">↓</button><button class="ar" style="color:var(--red)" data-act="delag" data-id="${a.id}">✕</button></div>
-<div class="agrow"><input class="in" data-ag="${a.id}" data-k="role" placeholder="${T.rolePh}" value="${esc(a.role)}"><input class="in" data-ag="${a.id}" data-k="mat" placeholder="${T.matPh}" value="${esc(a.mat)}"></div>
+<div class="agrow"><input class="in" data-ag="${a.id}" data-k="role" placeholder="${T.rolePh}" value="${esc(a.role)}"><input class="in" dir="ltr" data-ag="${a.id}" data-k="mat" placeholder="${T.matPh}" value="${esc(a.mat)}" style="${(a.mat||"").trim()?"":"border-color:var(--red);background:var(--redsoft)"}"></div>
 <label class="chk"><input type="checkbox" data-agg="${a.id}" ${a.ng?"":"checked"}> ${T.inGarde}</label></div>`});
 h+=`<div class="agc"><input class="in" id="newag" placeholder="${T.agPh}"><div class="agrow"><input class="in" id="newrole" placeholder="${T.rolePh}"><input class="in" id="newmat" placeholder="${T.matPh}"></div><button class="btn full" data-act="addag">${T.add}</button></div></div>`;
 const gl=S.agents.filter(a=>!a.ng);
@@ -541,21 +541,24 @@ return h}
 function vDirHome(){const T=t(),[y,m]=ymn(),k=ui.month;
 if(!ui.dir||ui.dir.k!==k){if(!(ui.dir&&ui.dir.loading))setTimeout(loadDir);return mbar()+`<div class="empty">${T.loading}</div>`}
 if(ui.dir.loading)return mbar()+`<div class="empty">${T.loading}</div>`;
+const dv=ui.dv||"svc";
 let h=`<div class="hint noprint">${T.dirLive}</div><button class="btn ghost sm noprint" data-act="refresh" style="margin-bottom:8px">↻ ${T.refresh}</button>`+mbar();
 if(ui.dir.err)return h+`<div class="notice">${T.errT}</div>`;
 if(!ui.dir.list.length)return h+`<div class="empty">${T.noSvc}</div>`;
-const svc=ui.dir.list.map(f=>{const ag=(f.agents||[]).map(a=>({a,s:statsOf(f,k,a.id),svc:f.service})).filter(x=>x.s.moy!==null);
-const avg=ag.length?ag.reduce((p,x)=>p+x.s.n20,0)/ag.length:null;const best=ag.slice().sort((p,q)=>q.s.n20-p.s.n20)[0];return{f,ag,avg,best}}).sort((p,q)=>(q.avg??-1)-(p.avg??-1));
-h+=`<div class="report"><div class="rhead"><b>${T.center}</b><h2>${T.dirRep2}</h2>${T.months[m-1]} ${y}</div><h3 style="font-size:14px">${T.bySvc}</h3>`;
-let r=0;
+h+=`<div class="toggle"><button class="${dv=="svc"?"on":""}" data-act="dvsvc">${T.dvSvc}</button><button class="${dv=="all"?"on":""}" data-act="dvall">${T.dvAll}</button></div>`;
+const svc=ui.dir.list.map(f=>{const ag=(f.agents||[]).map(a=>({a,s:statsOf(f,k,a.id),svc:f.service})).filter(x=>x.s.moy!==null).sort((p,q)=>q.s.n20-p.s.n20);
+const avg=ag.length?ag.reduce((p,x)=>p+x.s.n20,0)/ag.length:null;return{f,ag,avg,best:ag[0]}}).sort((p,q)=>(q.avg??-1)-(p.avg??-1));
+const row=(x,i,withSvc)=>`<tr><td>${i+1}</td><td class="n"><b>${esc(x.a.name)}</b>${x.a.role?`<span class="small">${esc(x.a.role)}</span>`:""}</td><td dir="ltr">${esc(x.a.mat||"—")}</td>${withSvc?`<td>${esc(x.svc)}</td>`:""}<td><b>${f1(x.s.n20)}</b></td><td>${mention(x.s.n20)[0]}</td></tr>`;
+const head=withSvc=>`<tr><th>${T.rk}</th><th>${T.agent}</th><th>${T.matPh}</th>${withSvc?`<th>${T.svc}</th>`:""}<th>/20</th><th>${T.mt}</th></tr>`;
+h+=`<div class="report"><div class="rhead"><b>${T.center}</b><h2>${T.dirRep2}</h2>${T.months[m-1]} ${y}<br><span class="small" style="display:inline">${dv=="svc"?T.dvSvc:T.dvAll}</span></div>`;
+if(dv=="svc"){let r=0;
 svc.forEach(({f,ag,avg,best})=>{if(avg!==null)r++;const[mt,mc]=mention(avg);
-h+=`<div class="svcc" data-open="${esc(f.id)}" style="cursor:pointer"><div class="top"><span class="pos">${avg===null?"–":r}</span><span class="nm">${esc(f.service)}<span class="small">${ag.length} ${T.nbAg}${best?` · ${T.best} ${esc(best.a.name)} (${f1(best.s.n20)})`:""}</span><div class="mention" style="color:${mc}">${mt}</div></span><span class="note">${f1(avg)}<small> /20</small></span></div></div>`});
-const all=[].concat(...svc.map(x=>x.ag)).sort((p,q)=>q.s.n20-p.s.n20);
-h+=`<h3 style="font-size:14px;margin-top:16px">${T.allRank}</h3>`;
-if(all.length){h+=`<div class="tablewrap"><table class="rep"><tr><th>${T.rk}</th><th>${T.agent}</th><th>${T.svc}</th><th>/20</th><th>${T.mt}</th></tr>`;
-all.forEach((x,i)=>{h+=`<tr><td>${i+1}</td><td class="n"><b>${esc(x.a.name)}</b>${agSub(x.a)?`<span class="small">${agSub(x.a)}</span>`:""}</td><td>${esc(x.svc)}</td><td><b>${f1(x.s.n20)}</b></td><td>${mention(x.s.n20)[0]}</td></tr>`});
-h+=`</table></div>`}else h+=`<div class="hint">${T.noNotes}</div>`;
-h+=`<div style="margin-top:18px;font-size:13px">${T.doneAt} ${new Date().toLocaleDateString("fr-FR")}</div><div class="sig"><div></div><div>${T.sigD}</div></div></div>`;
+h+=`<div class="svcc" style="break-inside:auto"><div class="top" data-open="${esc(f.id)}" style="cursor:pointer"><span class="pos">${avg===null?"–":r}</span><span class="nm">${esc(f.service)}<span class="small">${ag.length} ${T.nbAg}${f.manager?` · ${T.respo} : ${esc(f.manager)}`:""}</span><div class="mention" style="color:${mc}">${mt}</div></span><span class="note">${f1(avg)}<small> /20</small></span></div>`;
+if(ag.length)h+=`<div class="tablewrap" style="margin-top:10px"><table class="rep">${head(false)}${ag.map((x,i)=>row(x,i,false)).join("")}</table></div>`;
+h+=`</div>`})}
+else{const all=[].concat(...svc.map(x=>x.ag)).sort((p,q)=>q.s.n20-p.s.n20);
+if(all.length)h+=`<div class="tablewrap"><table class="rep">${head(true)}${all.map((x,i)=>row(x,i,true)).join("")}</table></div>`;else h+=`<div class="hint">${T.noNotes}</div>`}
+h+=`<div class="legend">${esc(T.legR)}</div><div style="margin-top:18px;font-size:13px">${T.doneAt} ${new Date().toLocaleDateString("fr-FR")}</div><div class="sig"><div></div><div>${T.sigD}</div></div></div>`;
 return h+`<button class="btn full noprint" data-act="print" style="margin-top:12px">${T.printRep}</button>`}
 
 /* ---- Super-admin : comptes ---- */
@@ -630,6 +633,8 @@ case"rm":ui.rep="m";render();break;
 case"ra":ui.rep="a";render();break;
 case"print":window.print();break;
 case"refresh":ui.dir=null;render();break;
+case"dvsvc":ui.dv="svc";render();break;
+case"dvall":ui.dv="all";render();break;
 case"backsvc":ui.adm=null;ui.tab="services";S=emptyS();render();scrollTo(0,0);break;
 case"addacc":addAcc();break;
 case"delacc":delAcc(D.id);break;
@@ -638,7 +643,7 @@ if(ro())return;
 switch(D.act){
 case"a5":all5(ui.day,D.id);save();render();break;
 case"d5":S.agents.forEach(a=>all5(ui.day,a.id));save();render();break;
-case"addag":{const v=$("#newag").value.trim();if(!v)return;S.agents.push({id:"a"+Date.now(),name:v,role:$("#newrole").value.trim(),mat:$("#newmat").value.trim()});save();render();break}
+case"addag":{const v=$("#newag").value.trim();if(!v)return;const mt=$("#newmat").value.trim();if(!mt&&!confirm(T.noMat))return;const du=mt&&S.agents.find(a=>(a.mat||"").trim()===mt);if(du){alert(T.dupMat+" "+du.name);return}S.agents.push({id:"a"+Date.now(),name:v,role:$("#newrole").value.trim(),mat:mt});save();render();break}
 case"delag":if(confirm(T.cDelAg)){S.agents=S.agents.filter(a=>a.id!=D.id);save();render()}break;
 case"up":move(D.id,-1);break;
 case"dn":move(D.id,1);break;
@@ -658,7 +663,7 @@ const el=e.target,D=el.dataset||{},T=t();if(ro())return;
 if(D.obs!==undefined){const m=M(),d=ui.day;m.ob[d]=m.ob[d]||{};const v=el.value.trim();if(v)m.ob[d][D.obs]=v;else delete m.ob[d][D.obs];save();return}
 if(D.gsel!==undefined){const m=M();if(el.value)m.g[ui.day]=el.value;else delete m.g[ui.day];save();render();return}
 if(D.crit){const c=S.crit.find(x=>x.id==D.crit);if(c){c.on=el.checked?1:0;save()}return}
-if(D.ag){const a=S.agents.find(x=>x.id==D.ag);if(a){const v=el.value.trim();if(D.k=="name"&&!v){el.value=a.name;return}a[D.k]=v;save()}return}
+if(D.ag){const a=S.agents.find(x=>x.id==D.ag);if(a){const v=el.value.trim();if(D.k=="name"&&!v){el.value=a.name;return}if(D.k=="mat"&&v){const du=S.agents.find(x=>x.id!=a.id&&(x.mat||"").trim()===v);if(du){alert(T.dupMat+" "+du.name);el.value=a.mat||"";return}}a[D.k]=v;save();if(D.k=="mat")render()}return}
 if(D.agg){const a=S.agents.find(x=>x.id==D.agg);if(a){a.ng=el.checked?0:1;save();render()}return}
 if(D.f){S[D.f]=el.value.trim();save();render();return}
 if(el.id=="rf"&&el.files[0]){readFile(el.files[0],o=>{if(!o){alert(T.bad);return}
