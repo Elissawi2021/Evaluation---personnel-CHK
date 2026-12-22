@@ -68,6 +68,10 @@ main{max-width:680px;margin:0 auto;padding:14px 14px 104px}
 select{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--paper);max-width:100%}
 .notice{background:var(--gold-t);color:#6B4E12;border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:14px}
 .notice .btn{margin-top:10px}
+.lockn{background:var(--mist);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:12px;display:flex;gap:8px;align-items:center}
+.day .lkm{position:absolute;top:2px;inset-inline-end:3px;font-size:9px;opacity:.7}
+.day{position:relative}
+.locked button:disabled,.locked input:disabled,.locked select:disabled{opacity:.55;cursor:not-allowed}
 .empty{color:var(--mute);text-align:center;padding:40px 16px}
 .hint,.legend{font-size:13px;color:var(--mute);margin:8px 2px;line-height:1.55}
 h3.sec{font-size:13.5px;color:var(--mute);font-weight:700;margin:22px 4px 8px}
@@ -292,7 +296,7 @@ critT:"Critères notés chaque jour",critH:"Cochez les critères à utiliser (no
 bkT:"Sauvegarde",bkH:"Les données sont sur ce téléphone seulement. Enregistrez un fichier et envoyez-le-vous sur WhatsApp (et au Directeur en fin de mois). Si vous changez de téléphone, restaurez-le ici.",
 bk:"Télécharger la sauvegarde",rs:"Restaurer une sauvegarde",scT:"Barème",
 sc:"0 = très insuffisant · 1 = insuffisant · 2 = passable · 3 = bien · 4 = très bien · 5 = excellent. Toucher une note déjà choisie l'efface.",
-cDelAg:"Supprimer cet agent ? Ses notes ne seront plus affichées.",cDelCr:"Supprimer ce critère ?",cRs:"Remplacer toutes les données actuelles par cette sauvegarde ?",bad:"Fichier invalide.",
+cDelAg:"Retirer cet agent ? Il disparaît de la saisie, mais ses notes restent dans les mois où il a été noté.",cDelCr:"Supprimer ce critère ?",cRs:"Remplacer toutes les données actuelles par cette sauvegarde ?",bad:"Fichier invalide.",
 rzT:"Réinitialiser",rzH:"Efface tous les agents, notes et réglages de ce téléphone. Faites d'abord une sauvegarde si besoin.",rz:"Effacer toutes les données",rz1:"Effacer TOUTES les données de ce téléphone ?",rz2:"Confirmez : cette action est définitive.",
 bkRem:"Aucune sauvegarde depuis plus d'un mois. Téléchargez-la et envoyez-la-vous sur WhatsApp.",bkNow:"Sauvegarder maintenant",
 gT:"Garde automatique",gH:"Les agents cochés « Fait la garde » sont mis de garde à tour de rôle, un par jour, dans l'ordre de la liste (flèches ↑↓).",gStart:"De garde le 1er :",gGo:"Générer la garde de ce mois",gConf:"Remplacer la garde déjà saisie pour ce mois ?",gNone:"Aucun agent ne fait la garde.",gDone:"Garde du mois générée.",
@@ -318,7 +322,7 @@ critT:"معايير التنقيط اليومي",critH:"اختر المعايي�
 bkT:"النسخة الاحتياطية",bkH:"البيانات محفوظة في هذا الهاتف فقط. نزّل ملف النسخة وأرسله لنفسك على واتساب (وللمدير آخر الشهر). إذا غيّرت هاتفك، استرجعه من هنا.",
 bk:"تنزيل النسخة الاحتياطية",rs:"استرجاع نسخة احتياطية",scT:"سلّم التنقيط",
 sc:"0 = ضعيف جداً · 1 = ضعيف · 2 = مقبول · 3 = جيد · 4 = جيد جداً · 5 = ممتاز. الضغط على نقطة مختارة يمسحها.",
-cDelAg:"حذف هذا الموظف؟ لن تظهر نقاطه بعد ذلك.",cDelCr:"حذف هذا المعيار؟",cRs:"استبدال كل البيانات الحالية بهذه النسخة؟",bad:"ملف غير صالح.",
+cDelAg:"حذف هذا الموظف؟ سيختفي من التنقيط، وتبقى نقاطه في الأشهر التي قُيِّم فيها.",cDelCr:"حذف هذا المعيار؟",cRs:"استبدال كل البيانات الحالية بهذه النسخة؟",bad:"ملف غير صالح.",
 rzT:"إعادة الضبط",rzH:"يمسح كل الموظفين والنقاط والإعدادات من هذا الهاتف. نزّل نسخة احتياطية أولاً إذا احتجت إليها.",rz:"مسح كل البيانات",rz1:"مسح كل البيانات من هذا الهاتف؟",rz2:"تأكيد أخير: لا يمكن التراجع عن هذا.",
 bkRem:"مرّ أكثر من شهر دون نسخة احتياطية. نزّلها وأرسلها لنفسك على واتساب.",bkNow:"نسخ احتياطي الآن",
 gT:"المداومة التلقائية",gH:"الموظفون المؤشَّر عليهم «يشارك في المداومة» يداومون بالتناوب، واحد كل يوم، حسب ترتيب القائمة (الأسهم ↑↓).",gStart:"المداوم يوم 1 :",gGo:"توزيع مداومة هذا الشهر",gConf:"استبدال المداومة المسجلة لهذا الشهر؟",gNone:"لا يوجد موظف يشارك في المداومة.",gDone:"تم توزيع مداومة الشهر.",
@@ -330,6 +334,7 @@ wd:["أحد","إثنين","ثلاثاء","أربعاء","خميس","جمعة","�
 
 /* ---- textes ajoutés pour la version en ligne ---- */
 Object.assign(TX.fr,{
+monLkT:"Ce mois est clôturé : il est terminé et ne peut plus être modifié. Consultation seulement.",wkLkT:"Cette semaine est verrouillée : elle a été entièrement notée et la semaine suivante a commencé.",
 loading:"Chargement…",loginT:"Connexion",user:"Identifiant",pass:"Mot de passe",login:"Se connecter",
 loginErr:"Identifiant ou mot de passe incorrect.",netErr:"Pas de connexion internet. La première connexion nécessite internet.",tooMany:"Trop de tentatives. Réessayez dans quelques minutes.",
 loginHint:"L'identifiant et le mot de passe vous sont remis par l'administrateur de l'application.",
@@ -347,6 +352,7 @@ fullBk:"Télécharger une sauvegarde complète (tous les services)",accList:"Com
 bkH2:"Vos données sont enregistrées en ligne dans votre compte. Vous pouvez aussi garder une copie de sécurité sur ce téléphone.",
 dirRep2:"Synthèse des services",dvSvc:"Classement par service",addAgBtn:"Ajouter un agent",newAgT:"Nouvel agent",cancel:"Annuler",done:"Terminer",edit:"Modifier",noMatChip:"sans matricule",nAg:"agent(s)",nCrit:"critère(s) actif(s)",gOrder:"Ordre de garde",kSvc:"services notés",kAg:"agents notés",kAvg:"moyenne /20",dvAll:"Classement général (tous les services)",noMat:"Ajouter cet agent sans matricule ? La Direction en a besoin pour l'identifier.",dupMat:"Ce matricule est déjà utilisé par :",missMat:"agent(s) sans matricule. Complétez les cases en rouge."});
 Object.assign(TX.ar,{
+monLkT:"هذا الشهر مُغلق: انتهى، فلا يمكن تعديله. للاطلاع فقط.",wkLkT:"هذا الأسبوع مُغلق: نُقِّط بالكامل وبدأ الأسبوع الذي بعده، فلا يمكن تعديله.",
 loading:"جارٍ التحميل…",loginT:"تسجيل الدخول",user:"اسم الحساب",pass:"كلمة السر",login:"دخول",
 loginErr:"اسم الحساب أو كلمة السر غير صحيحة.",netErr:"لا يوجد اتصال بالإنترنت. أول دخول يحتاج إلى الإنترنت.",tooMany:"محاولات كثيرة. أعد المحاولة بعد دقائق.",
 loginHint:"تحصل على اسم الحساب وكلمة السر من مسؤول التطبيق.",
@@ -385,49 +391,64 @@ const ymn=()=>ui.month.split("-").map(Number);
 const nd=()=>ndk(ui.month);
 const wdOf=d=>{const[y,m]=ymn();return new Date(y,m-1,d).getDay()};
 function M(){const m=S.data[ui.month]||(S.data[ui.month]={});m.sc=m.sc||{};m.ob=m.ob||{};m.g=m.g||{};m.st=m.st||{};return m}
+const AGS=()=>S.agents.filter(a=>!a.del);
+const hasD=(st,k,id)=>{const m=MD(st,k);return["sc","ob","st"].some(f=>Object.values(m[f]).some(x=>x&&x[id]!==undefined))||Object.values(m.g).includes(id)};
+const AGM=(st,k)=>(st.agents||[]).filter(a=>!a.del||hasD(st,k,a.id));
+const AGY=(st,y)=>(st.agents||[]).filter(a=>!a.del||[...Array(12)].some((x,i)=>hasD(st,y+"-"+pad(i+1),a.id)));
+const curKey=()=>{const n=new Date();return n.getFullYear()+"-"+pad(n.getMonth()+1)};
+const monLk=k=>k<curKey();
+function dayDone(k,d){const L=AGS();return L.length>0&&L.every(a=>stOf(S,k,d,a.id)||dayAvgOf(S,k,d,a.id)!==null)}
+function weekLkDays(k){const[y,mo]=k.split("-").map(Number),n=ndk(k),now=new Date(),out=[];
+for(let d=1;d<=n;){const w=new Date(y,mo-1,d).getDay(),ws=d-((w+6)%7),days=[];for(let i=Math.max(1,ws);i<=Math.min(n,ws+6);i++)days.push(i);
+const next=new Date(y,mo-1,ws+7);const wk=days.filter(i=>{const x=new Date(y,mo-1,i).getDay();return x!=0&&x!=6});
+if(now>=next&&(wk.length?wk:days).every(i=>dayDone(k,i)))out.push(...days);d=days[days.length-1]+1}
+return out}
+function lockWeeks(k){if(ro()||monLk(k)||!S.data[k])return 0;const m=S.data[k],lk=m.lk||[];const add=weekLkDays(k).map(String).filter(x=>!lk.includes(x));
+if(!add.length)return 0;m.lk=lk.concat(add).sort((a,b)=>a-b);return 1}
+const dayLk=d=>monLk(ui.month)||((S.data[ui.month]||{}).lk||[]).includes(String(d));
 const act=()=>actOf(S);
 const appl=(c,d,a)=>!c.garde||M().g[d]===a;
 const get=(d,a,c)=>((M().sc[d]||{})[a]||{})[c];
 const stx=(d,a)=>stOf(S,ui.month,d,a);
 const moyJour=(d,a)=>dayAvgOf(S,ui.month,d,a);
 const stats=a=>statsOf(S,ui.month,a);
-function setv(d,a,c,v){const m=M();m.sc[d]=m.sc[d]||{};m.sc[d][a]=m.sc[d][a]||{};
+function setv(d,a,c,v){if(dayLk(d))return;const m=M();m.sc[d]=m.sc[d]||{};m.sc[d][a]=m.sc[d][a]||{};
 if(v===undefined)delete m.sc[d][a][c];else m.sc[d][a][c]=v;save();render()}
-function setSt(d,a,v){const m=M();m.st[d]=m.st[d]||{};if(v)m.st[d][a]=v;else delete m.st[d][a];save();render()}
-function all5(d,a){if(stx(d,a))return;const m=M();m.sc[d]=m.sc[d]||{};m.sc[d][a]=m.sc[d][a]||{};act().forEach(c=>{if(appl(c,d,a))m.sc[d][a][c.id]=5})}
+function setSt(d,a,v){if(dayLk(d))return;const m=M();m.st[d]=m.st[d]||{};if(v)m.st[d][a]=v;else delete m.st[d][a];save();render()}
+function all5(d,a){if(stx(d,a)||dayLk(d))return;const m=M();m.sc[d]=m.sc[d]||{};m.sc[d][a]=m.sc[d][a]||{};act().forEach(c=>{if(appl(c,d,a))m.sc[d][a][c.id]=5})}
 
 function lockView(){const T=t();let d="";for(let i=0;i<4;i++)d+=`<i class="${i<ui.pin.length?"f":""}"></i>`;
 return`<div class="lock"><div style="font-size:13px;opacity:.85">${T.center}</div><h2>${T.lockT}</h2><div class="dots">${d}</div><div class="err">${ui.pinErr?T.lockBad:""}</div>
 <div class="kp">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-kp="${n}">${n}</button>`).join("")}<span></span><button data-kp="0">0</button><button data-kp="x">⌫</button></div></div>`}
 
 function vSaisie(){const T=t();
-if(!S.agents.length)return`<div class="notice">${T.addFirst}</div>`;
+if(!AGS().length)return`<div class="notice">${T.addFirst}</div>`;
 let h="";
 if(Date.now()-(S.lastBk||S.created)>30*DAY)h+=`<div class="notice">${T.bkRem}<br><button class="btn sm" data-act="backup">${T.bkNow}</button></div>`;
-const n=nd();if(ui.day>n)ui.day=n;const d=ui.day;
-h+=mbar()+`<div class="days" id="days">`;
-for(let i=1;i<=n;i++){const w=wdOf(i);const done=S.agents.filter(a=>moyJour(i,a.id)!==null||stx(i,a.id)).length;
-h+=`<button class="day ${w%6==0?"we":""} ${i==d?"on":""}" data-day="${i}"><small>${T.wd[w]}</small>${i}<span class="dot ${done?(done>=S.agents.length?"full":"part"):""}"></span></button>`}
-h+=`</div>`;
+if(lockWeeks(ui.month))save();const n=nd();if(ui.day>n)ui.day=n;const d=ui.day,lk=dayLk(d),ml=monLk(ui.month),dis=lk?"disabled":"";
+h+=mbar()+(ml?`<div class="lockn">🔒 ${T.monLkT}</div>`:"")+`<div class="days" id="days">`;
+for(let i=1;i<=n;i++){const w=wdOf(i);const done=AGS().filter(a=>moyJour(i,a.id)!==null||stx(i,a.id)).length;
+h+=`<button class="day ${w%6==0?"we":""} ${i==d?"on":""}" data-day="${i}">${!ml&&dayLk(i)?`<span class="lkm">🔒</span>`:""}<small>${T.wd[w]}</small>${i}<span class="dot ${done?(done>=AGS().length?"full":"part"):""}"></span></button>`}
+h+=`</div>`+(lk&&!ml?`<div class="lockn">🔒 ${T.wkLkT}</div>`:"");
 const g=M().g[d]||"";
-h+=`<div class="daycard"><h2>${T.wd[wdOf(d)]} ${d}</h2><label class="info">${T.onDuty} <select data-gsel><option value="">${T.nobody}</option>${S.agents.map(a=>`<option value="${a.id}" ${g==a.id?"selected":""}>${esc(a.name)}</option>`).join("")}</select></label><button class="btn ghost" data-act="d5">${T.day5}</button></div>`;
-S.agents.forEach(a=>{
+h+=`<div class="daycard"><h2>${T.wd[wdOf(d)]} ${d}</h2><label class="info">${T.onDuty} <select data-gsel ${dis}><option value="">${T.nobody}</option>${AGS().map(a=>`<option value="${a.id}" ${g==a.id?"selected":""}>${esc(a.name)}</option>`).join("")}</select></label>${lk?"":`<button class="btn ghost" data-act="d5">${T.day5}</button>`}</div>`;
+AGS().forEach(a=>{
 const x=stx(d,a.id),mj=moyJour(d,a.id),sub=agSub(a);
-h+=`<div class="agent ${x?"off":""}"><div class="ahead"><span class="av">${esc(initials(a.name))}</span><div class="who"><b>${esc(a.name)}</b>${sub?`<span class="small">${sub}</span>`:""}</div>${g==a.id?`<span class="badge">${T.badge}</span>`:""}<span class="avg ${scl(mj)}">${mj===null?"–":f1(mj)}</span></div>`;
-h+=`<div class="seg">${["","abs","cong","mal"].map((v,i)=>`<button class="${x===v?"on":""} ${v?"x":""}" data-st="${v}" data-a="${a.id}">${T.stLb[i]}</button>`).join("")}</div>`;
+h+=`<div class="agent ${x?"off":""} ${lk?"locked":""}"><div class="ahead"><span class="av">${esc(initials(a.name))}</span><div class="who"><b>${esc(a.name)}</b>${sub?`<span class="small">${sub}</span>`:""}</div>${g==a.id?`<span class="badge">${T.badge}</span>`:""}<span class="avg ${scl(mj)}">${mj===null?"–":f1(mj)}</span></div>`;
+h+=`<div class="seg">${["","abs","cong","mal"].map((v,i)=>`<button class="${x===v?"on":""} ${v?"x":""}" data-st="${v}" data-a="${a.id}" ${dis}>${T.stLb[i]}</button>`).join("")}</div>`;
 if(!x)act().forEach(c=>{
 if(!appl(c,d,a.id)){h+=`<div class="crit na"><span class="lb">${esc(clb(c))}</span><span class="na-txt">${T.noGarde}</span></div>`;return}
 const v=get(d,a.id,c.id);
-h+=`<div class="crit"><div class="lb">${esc(clb(c))}</div><div class="pts">`+[0,1,2,3,4,5].map(p=>`<button class="p${p} ${v===p?"on":""}" data-a="${a.id}" data-c="${c.id}" data-p="${p}" aria-label="${esc(clb(c))} ${p}">${p}</button>`).join("")+`</div></div>`});
+h+=`<div class="crit"><div class="lb">${esc(clb(c))}</div><div class="pts">`+[0,1,2,3,4,5].map(p=>`<button class="p${p} ${v===p?"on":""}" data-a="${a.id}" data-c="${c.id}" data-p="${p}" ${dis} aria-label="${esc(clb(c))} ${p}">${p}</button>`).join("")+`</div></div>`});
 const o=((M().ob[d]||{})[a.id])||"";
-h+=`<div class="obs"><input placeholder="${T.obs}" data-obs="${a.id}" value="${esc(o)}">${x?"":`<button class="btn ghost sm" data-act="a5" data-id="${a.id}">${T.all5}</button>`}</div></div>`});
+h+=`<div class="obs"><input placeholder="${T.obs}" data-obs="${a.id}" value="${esc(o)}" ${dis}>${x||lk?"":`<button class="btn ghost sm" data-act="a5" data-id="${a.id}">${T.all5}</button>`}</div></div>`});
 return h}
 function vTableau(){const T=t();
-if(!S.agents.length)return`<div class="empty">${T.noAgent}</div>`;
+if(!AGM(S,ui.month).length)return`<div class="empty">${T.noAgent}</div>`;
 const n=nd();let h=mbar()+`<div class="tablewrap"><table class="grid"><tr><th class="nm">${T.agent}</th>`;
 for(let d=1;d<=n;d++)h+=`<th class="${wdOf(d)%6==0?"we":""}">${T.wd1[wdOf(d)]}<br>${d}</th>`;
 h+=`<th>${T.avg}</th><th>/20</th></tr>`;
-S.agents.forEach(a=>{const s=stats(a.id);h+=`<tr><td class="nm">${esc(a.name)}</td>`;
+AGM(S,ui.month).forEach(a=>{const s=stats(a.id);h+=`<tr><td class="nm">${esc(a.name)}</td>`;
 for(let d=1;d<=n;d++){const x=stx(d,a.id);
 if(x){h+=`<td class="xs">${T.L[x]}</td>`;continue}
 const m=moyJour(d,a.id);
@@ -437,7 +458,7 @@ return h+`</table></div><div class="legend">${T.legT}</div>`}
 
 function cnts(s){const T=t();return[[s.abs,T.ab],[s.cong,T.cg],[s.mal,T.ml]].filter(x=>x[0]).map(x=>`${x[1]} ${x[0]}`).join(" · ")}
 function vClass(){const T=t();
-const L=S.agents.map(a=>({a,s:stats(a.id)})).sort((x,y)=>(y.s.moy??-1)-(x.s.moy??-1));
+const L=AGM(S,ui.month).map(a=>({a,s:stats(a.id)})).sort((x,y)=>(y.s.moy??-1)-(x.s.moy??-1));
 if(!L.length||L.every(x=>x.s.moy===null))return mbar()+`<div class="empty">${T.noNotes}</div>`;
 let h=mbar(),r=0;
 L.forEach(({a,s})=>{if(s.moy!==null)r++;
@@ -451,10 +472,10 @@ function sigs(){const T=t();return`<div style="margin-top:18px;font-size:13px">$
 <div class="sig"><div>${T.sigS}${S.manager?`<small>${esc(S.manager)}</small>`:""}</div><div>${T.sigC}</div></div>`}
 function vRapport(){const T=t();
 let h=`<div class="toggle"><button class="${ui.rep=="m"?"on":""}" data-act="rm">${T.mon}</button><button class="${ui.rep=="a"?"on":""}" data-act="ra">${T.ann}</button></div>`+mbar();
-if(!S.agents.length)return h+`<div class="empty">${T.noAgent}</div>`;
+if(!AGM(S,ui.month).length&&!AGY(S,ymn()[0]).length)return h+`<div class="empty">${T.noAgent}</div>`;
 const[y,m]=ymn();
 if(ui.rep=="m"){
-const L=S.agents.map(a=>({a,s:stats(a.id)})).sort((x,y)=>(y.s.moy??-1)-(x.s.moy??-1));
+const L=AGM(S,ui.month).map(a=>({a,s:stats(a.id)})).sort((x,y)=>(y.s.moy??-1)-(x.s.moy??-1));
 let r=0;
 h+=`<div class="report">`+repHead(T.repTitle,`${T.months[m-1]} ${y}`);
 h+=`<div class="tablewrap"><table class="rep"><tr><th>${T.rk}</th><th>${T.agent}</th><th>${T.matPh}</th><th>${T.jn}</th><th>${T.ab}</th><th>${T.cg}</th><th>${T.ml}</th><th>/20</th><th>${T.mt}</th></tr>`;
@@ -462,14 +483,14 @@ L.forEach(({a,s})=>{if(s.moy!==null)r++;const[mt]=mention(s.n20),sub=agSub(a);
 h+=`<tr><td>${s.moy===null?"–":r}</td><td class="n"><b>${esc(a.name)}</b>${a.role?`<span class="small">${esc(a.role)}</span>`:""}</td><td dir="ltr">${esc(a.mat||"—")}</td><td>${s.jours}</td><td>${s.abs}</td><td>${s.cong}</td><td>${s.mal}</td><td><b>${f1(s.n20)}</b></td><td>${mt}</td></tr>`});
 h+=`</table></div><h3 style="font-size:14px;margin:16px 0 4px">${T.obsT}</h3>`;
 const ob=M().ob;let any=0;
-S.agents.forEach(a=>{const items=Object.keys(ob).map(Number).sort((p,q)=>p-q).filter(d=>ob[d]&&ob[d][a.id]).map(d=>`<li>${pad(d)}/${pad(m)} : ${esc(ob[d][a.id])}</li>`);
+AGM(S,ui.month).forEach(a=>{const items=Object.keys(ob).map(Number).sort((p,q)=>p-q).filter(d=>ob[d]&&ob[d][a.id]).map(d=>`<li>${pad(d)}/${pad(m)} : ${esc(ob[d][a.id])}</li>`);
 if(items.length){any=1;h+=`<div style="font-size:13px;font-weight:700;margin-top:6px">${esc(a.name)}</div><ul class="obsl">${items.join("")}</ul>`}});
 if(!any)h+=`<div class="hint">${T.noObs}</div>`;
 h+=`<div class="legend">${esc(T.legR)}</div>`+sigs()+`</div>`;
 }else{
 h+=`<div class="report">`+repHead(T.annTitle,`${T.year} ${y}`);
 h+=`<div class="tablewrap"><table class="rep"><tr><th>${T.agent}</th><th>${T.matPh}</th>${T.months.map((x,i)=>`<th>${i+1}</th>`).join("")}<th>${T.yr}</th><th>${T.mt}</th></tr>`;
-const rows=S.agents.map(a=>{const v=T.months.map((x,i)=>statsOf(S,y+"-"+pad(i+1),a.id).n20);const ok=v.filter(z=>z!==null);
+const rows=AGY(S,y).map(a=>{const v=T.months.map((x,i)=>statsOf(S,y+"-"+pad(i+1),a.id).n20);const ok=v.filter(z=>z!==null);
 return{a,v,yr:ok.length?ok.reduce((p,q)=>p+q,0)/ok.length:null}}).sort((p,q)=>(q.yr??-1)-(p.yr??-1));
 rows.forEach(({a,v,yr})=>{h+=`<tr><td class="n"><b>${esc(a.name)}</b></td><td dir="ltr">${esc(a.mat||"—")}</td>${v.map(z=>`<td>${z===null?"":f1(z)}</td>`).join("")}<td><b>${f1(yr)}</b></td><td>${mention(yr)[0]}</td></tr>`});
 h+=`</table></div><div class="legend">${esc(T.legR)}</div>`+sigs()+`</div>`}
@@ -492,7 +513,7 @@ try{LANG=localStorage.getItem(LKEY)||S.lang||"ar"}catch(e){}
 function emptyS(){return{setup:1,hospital:"مركز استطباب كيفه",service:"",manager:"",agents:[],crit:DEF.map(c=>Object.assign({},c)),data:{},created:Date.now()}}
 function loadLocal(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.agents){if(!s.created)s.created=Date.now();if(!s.data)s.data={};return s}}catch(e){}return emptyS()}
 function saveLocal(){if(!PROF||PROF.role!="service")return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function save(){if(!PROF||PROF.role!="service")return;saveLocal();schedule()}
+function save(){if(!PROF||PROF.role!="service")return;lockWeeks(curKey());lockWeeks(ui.month);saveLocal();schedule()}
 const t=()=>TX[LANG]||TX.fr;
 const clb=c=>(CL[LANG]||CL.fr)[c.id]||c.lb||c.id;
 function applyDir(){const ar=LANG=="ar";document.documentElement.lang=ar?"ar":"fr";document.documentElement.dir=ar?"rtl":"ltr";document.title=t().title}
@@ -559,7 +580,7 @@ function schedule(){clearTimeout(FT);FT=setTimeout(flush,1200)}
 function flush(){clearTimeout(FT);if(!db||!PROF||PROF.role!="service"||!PROF.svc)return;
 const sref=F.doc(db,"services",PROF.svc),js=stab(setOf());
 if(js!==LAST.set){LAST.set=js;track(F.setDoc(sref,clean(setOf()),{merge:true}))}
-Object.keys(S.data).forEach(id=>{const m=S.data[id];if(isEmptyM(m)&&LAST.m[id]===undefined)return;const j=stab(m);
+Object.keys(S.data).forEach(id=>{if(monLk(id))return;const m=S.data[id];if(isEmptyM(m)&&LAST.m[id]===undefined)return;const j=stab(m);
 if(j!==LAST.m[id]){LAST.m[id]=j;track(F.setDoc(F.doc(sref,"months",id),clean(m)))}})}
 function track(p){PEND++;updSync();p.then(()=>{PEND--;SERR="";updSync()},e=>{PEND--;SERR=(e&&e.code)||"error";console.error(e);updSync()})}
 function syncTxt(){const T=t();if(SERR)return"⚠️ "+T.syncErr;if(!navigator.onLine)return"📴 "+T.offline;if(PEND)return"⏳ "+T.syncP;return"☁️ "+T.sync0+" ✓"}
@@ -653,19 +674,19 @@ h+=grp("lang","globe",T.lang,LANG=="ar"?"العربية":"Français",langPick())
 h+=grp("svc","building",T.svc,esc(S.service)+(S.manager?` — ${esc(S.manager)}`:""),
 `<label class="fl">${T.svcPh}</label><input class="in" data-f="service" value="${esc(S.service)}">
 <label class="fl">${T.mgrPh}</label><input class="in" data-f="manager" value="${esc(S.manager)}">`);
-const nm=S.agents.filter(a=>!(a.mat||"").trim()).length;
+const nm=AGS().filter(a=>!(a.mat||"").trim()).length;
 let ab=nm?`<div class="notice">⚠️ ${nm} ${T.missMat}</div>`:"";
-if(!S.agents.length)ab+=`<div class="hint">${T.addFirst}</div>`;
-S.agents.forEach((a,idx)=>{const noM=!(a.mat||"").trim();
+if(!AGS().length)ab+=`<div class="hint">${T.addFirst}</div>`;
+AGS().forEach((a,idx)=>{const noM=!(a.mat||"").trim();
 if(ui.edAg===a.id){ab+=`<div class="agc"><label class="fl">${T.agPh}</label><input class="in" style="font-weight:700" data-ag="${a.id}" data-k="name" value="${esc(a.name)}">
 <div class="two"><div><label class="fl">${T.rolePh}</label><input class="in" data-ag="${a.id}" data-k="role" value="${esc(a.role)}"></div><div><label class="fl">${T.matPh}</label><input class="in ${noM?"bad":""}" dir="ltr" data-ag="${a.id}" data-k="mat" value="${esc(a.mat)}"></div></div>
 <label class="chk"><input type="checkbox" data-agg="${a.id}" ${a.ng?"":"checked"}> ${T.inGarde}</label>
-<div class="agtools"><button class="ar" data-act="up" data-id="${a.id}" aria-label="↑" ${idx==0?"disabled":""}>↑</button><button class="ar" data-act="dn" data-id="${a.id}" aria-label="↓" ${idx==S.agents.length-1?"disabled":""}>↓</button><span class="hint" style="flex:1;margin:0">${T.gOrder}</span><button class="btn del" data-act="delag" data-id="${a.id}">${T.del}</button><button class="btn sm" data-act="doneag">${T.done}</button></div></div>`;return}
+<div class="agtools"><button class="ar" data-act="up" data-id="${a.id}" aria-label="↑" ${idx==0?"disabled":""}>↑</button><button class="ar" data-act="dn" data-id="${a.id}" aria-label="↓" ${idx==AGS().length-1?"disabled":""}>↓</button><span class="hint" style="flex:1;margin:0">${T.gOrder}</span><button class="btn del" data-act="delag" data-id="${a.id}">${T.del}</button><button class="btn sm" data-act="doneag">${T.done}</button></div></div>`;return}
 ab+=`<div class="agl"><span class="av">${esc(initials(a.name))}</span><div class="who"><b>${esc(a.name)}</b><span class="small">${a.role?esc(a.role):""}${a.role&&a.mat?" — ":""}${a.mat?`<span dir="ltr">${esc(a.mat)}</span>`:""}${noM?` <span class="warnchip">${T.noMatChip}</span>`:""}</span></div><button class="btn ghost sm" data-act="edag" data-id="${a.id}">${T.edit}</button></div>`});
 if(ui.addAg)ab+=`<div class="newag"><b>${T.newAgT}</b><label class="fl">${T.agPh}</label><input class="in" id="newag"><div class="two"><div><label class="fl">${T.rolePh}</label><input class="in" id="newrole"></div><div><label class="fl">${T.matPh}</label><input class="in" id="newmat" dir="ltr"></div></div><div class="two" style="margin-top:6px"><button class="btn ghost" data-act="canceladd">${T.cancel}</button><button class="btn" data-act="addag">${T.add}</button></div></div>`;
 else ab+=`<button class="btn ghost full" data-act="showadd" style="margin-top:12px">+ ${T.addAgBtn}</button>`;
-h+=grp("agents","users",T.agents,`${S.agents.length} ${T.nAg}`,ab,nm>0);
-const gl=S.agents.filter(a=>!a.ng);
+h+=grp("agents","users",T.agents,`${AGS().length} ${T.nAg}`,ab,nm>0);
+const gl=AGS().filter(a=>!a.ng);
 h+=grp("garde","calendar",T.gT,"",`<div class="hint">${T.gH}</div>${mbar()}
 <div class="row"><span>${T.gStart}</span><select id="gs">${gl.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join("")}</select></div>
 <button class="btn ghost full" data-act="gen">${T.gGo}</button>`);
@@ -692,7 +713,7 @@ let h=`<div class="hint noprint">${T.dirLive}</div><button class="btn ghost sm n
 if(ui.dir.err)return h+`<div class="notice">${T.errT}</div>`;
 if(!ui.dir.list.length)return h+`<div class="empty">${T.noSvc}</div>`;
 h+=`<div class="toggle"><button class="${dv=="svc"?"on":""}" data-act="dvsvc">${T.dvSvc}</button><button class="${dv=="all"?"on":""}" data-act="dvall">${T.dvAll}</button></div>`;
-const svc=ui.dir.list.map(f=>{const ag=(f.agents||[]).map(a=>({a,s:statsOf(f,k,a.id),svc:f.service})).filter(x=>x.s.moy!==null).sort((p,q)=>q.s.n20-p.s.n20);
+const svc=ui.dir.list.map(f=>{const ag=AGM(f,k).map(a=>({a,s:statsOf(f,k,a.id),svc:f.service})).filter(x=>x.s.moy!==null).sort((p,q)=>q.s.n20-p.s.n20);
 const avg=ag.length?ag.reduce((p,x)=>p+x.s.n20,0)/ag.length:null;return{f,ag,avg,best:ag[0]}}).sort((p,q)=>(q.avg??-1)-(p.avg??-1));
 const row=(x,i,withSvc)=>`<tr><td>${i+1}</td><td class="n"><b>${esc(x.a.name)}</b>${x.a.role?`<span class="small">${esc(x.a.role)}</span>`:""}</td><td dir="ltr">${esc(x.a.mat||"—")}</td>${withSvc?`<td>${esc(x.svc)}</td>`:""}<td><b>${f1(x.s.n20)}</b></td><td>${mention(x.s.n20)[0]}</td></tr>`;
 const head=withSvc=>`<tr><th>${T.rk}</th><th>${T.agent}</th><th>${T.matPh}</th>${withSvc?`<th>${T.svc}</th>`:""}<th>/20</th><th>${T.mt}</th></tr>`;
@@ -755,7 +776,14 @@ function slug(s){return String(s||"service").trim().replace(/[^\p{L}\p{N}-]+/gu,
 function backup(){download(S,"evaluation-"+slug(S.service)+"-"+new Date().toISOString().slice(0,10)+".json");S.lastBk=Date.now();saveLocal();setTimeout(render,300)}
 function setLang(l){LANG=l;try{localStorage.setItem(LKEY,l)}catch(e){}const lu=$("#lu");if(lu)ui.lu=lu.value;render()}
 function readFile(file,cb){const r=new FileReader();r.onload=()=>{let o=null;try{o=JSON.parse(r.result)}catch(e){}cb(o&&o.agents&&o.crit?o:null)};r.readAsText(file)}
-function move(id,k){const i=S.agents.findIndex(a=>a.id==id),j=i+k;if(i<0||j<0||j>=S.agents.length)return;
+function mergeRestore(o){const cur=S.data||{},src=o.data||{},nd={};
+new Set(Object.keys(cur).concat(Object.keys(src))).forEach(k=>{
+if(monLk(k)){if(cur[k])nd[k]=cur[k];return}
+const n=nd[k]=clean(src[k]||{}),c=cur[k]||{},lk=c.lk||[];if(!lk.length)return;
+["sc","ob","g","st"].forEach(f=>{n[f]=n[f]||{};lk.forEach(d=>{if(c[f]&&c[f][d]!==undefined)n[f][d]=c[f][d];else delete n[f][d]})});n.lk=lk.slice()});
+S.data=nd;const ids=new Set(o.agents.map(a=>a.id));
+S.agents=o.agents.concat(S.agents.filter(a=>!ids.has(a.id)).map(a=>Object.assign({},a,{del:1})))}
+function move(id,k){const i=S.agents.findIndex(a=>a.id==id);let j=i+k;while(j>=0&&j<S.agents.length&&S.agents[j].del)j+=k;if(i<0||j<0||j>=S.agents.length)return;
 const a=S.agents;[a[i],a[j]]=[a[j],a[i]];save();render()}
 
 document.addEventListener("keydown",e=>{if(e.key=="Enter"&&(e.target.id=="lp"||e.target.id=="lu"))doLogin()});
@@ -790,18 +818,18 @@ case"fullbk":fullBackup();break}
 if(ro())return;
 switch(D.act){
 case"a5":all5(ui.day,D.id);save();render();break;
-case"d5":S.agents.forEach(a=>all5(ui.day,a.id));save();render();break;
+case"d5":AGS().forEach(a=>all5(ui.day,a.id));save();render();break;
 case"showadd":ui.addAg=1;ui.edAg=null;render();setTimeout(()=>{const e=$("#newag");if(e)e.focus()},30);break;
 case"canceladd":ui.addAg=0;render();break;
 case"edag":ui.edAg=D.id;ui.addAg=0;render();break;
 case"doneag":ui.edAg=null;render();break;
-case"addag":{const v=$("#newag").value.trim();if(!v)return;const mt=$("#newmat").value.trim();if(!mt&&!confirm(T.noMat))return;const du=mt&&S.agents.find(a=>(a.mat||"").trim()===mt);if(du){alert(T.dupMat+" "+du.name);return}S.agents.push({id:"a"+Date.now(),name:v,role:$("#newrole").value.trim(),mat:mt});ui.addAg=0;save();render();break}
-case"delag":if(confirm(T.cDelAg)){S.agents=S.agents.filter(a=>a.id!=D.id);ui.edAg=null;save();render()}break;
+case"addag":{const v=$("#newag").value.trim();if(!v)return;const mt=$("#newmat").value.trim();if(!mt&&!confirm(T.noMat))return;const du=mt&&AGS().find(a=>(a.mat||"").trim()===mt);if(du){alert(T.dupMat+" "+du.name);return}S.agents.push({id:"a"+Date.now(),name:v,role:$("#newrole").value.trim(),mat:mt});ui.addAg=0;save();render();break}
+case"delag":if(confirm(T.cDelAg)){const x=S.agents.find(a=>a.id==D.id);if(x)x.del=1;ui.edAg=null;save();render()}break;
 case"up":move(D.id,-1);break;
 case"dn":move(D.id,1);break;
-case"gen":{const L=S.agents.filter(a=>!a.ng);if(!L.length){alert(T.gNone);return}
+case"gen":{if(monLk(ui.month)){alert(T.monLkT);return}const L=AGS().filter(a=>!a.ng);if(!L.length){alert(T.gNone);return}
 const m=M();if(Object.keys(m.g).length&&!confirm(T.gConf))return;
-const si=Math.max(0,L.findIndex(a=>a.id==$("#gs").value));m.g={};for(let d=1;d<=nd();d++)m.g[d]=L[(si+d-1)%L.length].id;
+const si=Math.max(0,L.findIndex(a=>a.id==$("#gs").value));for(let d=1;d<=nd();d++){if(dayLk(d))continue;m.g[d]=L[(si+d-1)%L.length].id}
 save();alert(T.gDone);render();break}
 case"addcrit":{const v=$("#newcr").value.trim();if(!v)return;S.crit.push({id:"c"+Date.now(),lb:v,on:1});save();render();break}
 case"delcrit":if(confirm(T.cDelCr)){S.crit=S.crit.filter(c=>c.id!=D.id);save();render()}break;
@@ -812,14 +840,14 @@ case"restore":$("#rf").click();break}
 });
 document.addEventListener("change",e=>{
 const el=e.target,D=el.dataset||{},T=t();if(ro())return;
-if(D.obs!==undefined){const m=M(),d=ui.day;m.ob[d]=m.ob[d]||{};const v=el.value.trim();if(v)m.ob[d][D.obs]=v;else delete m.ob[d][D.obs];save();return}
-if(D.gsel!==undefined){const m=M();if(el.value)m.g[ui.day]=el.value;else delete m.g[ui.day];save();render();return}
+if(D.obs!==undefined){if(dayLk(ui.day))return;const m=M(),d=ui.day;m.ob[d]=m.ob[d]||{};const v=el.value.trim();if(v)m.ob[d][D.obs]=v;else delete m.ob[d][D.obs];save();return}
+if(D.gsel!==undefined){if(dayLk(ui.day))return;const m=M();if(el.value)m.g[ui.day]=el.value;else delete m.g[ui.day];save();render();return}
 if(D.crit){const c=S.crit.find(x=>x.id==D.crit);if(c){c.on=el.checked?1:0;save()}return}
-if(D.ag){const a=S.agents.find(x=>x.id==D.ag);if(a){const v=el.value.trim();if(D.k=="name"&&!v){el.value=a.name;return}if(D.k=="mat"&&v){const du=S.agents.find(x=>x.id!=a.id&&(x.mat||"").trim()===v);if(du){alert(T.dupMat+" "+du.name);el.value=a.mat||"";return}}a[D.k]=v;save();if(D.k=="mat")render()}return}
+if(D.ag){const a=S.agents.find(x=>x.id==D.ag);if(a){const v=el.value.trim();if(D.k=="name"&&!v){el.value=a.name;return}if(D.k=="mat"&&v){const du=AGS().find(x=>x.id!=a.id&&(x.mat||"").trim()===v);if(du){alert(T.dupMat+" "+du.name);el.value=a.mat||"";return}}a[D.k]=v;save();if(D.k=="mat")render()}return}
 if(D.agg){const a=S.agents.find(x=>x.id==D.agg);if(a){a.ng=el.checked?0:1;save();render()}return}
 if(D.f){S[D.f]=el.value.trim();save();render();return}
 if(el.id=="rf"&&el.files[0]){readFile(el.files[0],o=>{if(!o){alert(T.bad);return}
-if(confirm(T.cRs)){S.agents=o.agents;S.crit=o.crit;S.data=o.data||{};if(o.service)S.service=o.service;if(o.manager)S.manager=o.manager;save();render()}});el.value=""}
+if(confirm(T.cRs)){mergeRestore(o);S.crit=o.crit;if(o.service)S.service=o.service;if(o.manager)S.manager=o.manager;save();render()}});el.value=""}
 });
 document.addEventListener("toggle",e=>{const g=e.target&&e.target.dataset&&e.target.dataset.g;if(g)ui.og[g]=e.target.open},true);
 document.addEventListener("visibilitychange",()=>{
